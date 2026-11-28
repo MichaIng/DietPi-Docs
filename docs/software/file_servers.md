@@ -342,7 +342,60 @@ Dropbear does not have an SFTP server built in. Since OpenSSH 9.0, also `scp` us
 
     !!! note "Same permissions as the SSH login"
 
-        The SFTP server runs with the permissions of the logged in user, and it is not restricted to a specific directory. Logged in as `root`, all files of the system can be accessed and changed. Hence, it is a good idea to use the `dietpi` user or a dedicated user for file transfers.
+        The SFTP server runs with the permissions of the logged in user, and it is not restricted to a specific directory. Logged in as `root`, all files of the system can be accessed and changed. Hence, it is a good idea to use the `dietpi` user or a dedicated user for file transfers.  
+        With the OpenSSH server, users can be restricted to SFTP and locked into a directory, see [SFTP chroot](ssh.md#openssh).
+
+=== "SFTP clients"
+
+    Common SFTP clients per platform:
+
+    - **Linux, macOS and other UNIX-like systems:** `sftp` and `scp` from the OpenSSH client, as well as `curl`
+    - **Windows:** `sftp` and `scp` from the OpenSSH client, which is included in Windows 10 and newer, `psftp` and `pscp` from [PuTTY](https://www.chiark.greenend.org.uk/~sgtatham/putty/latest.html), and the graphical [WinSCP](https://winscp.net/eng/download.php)
+    - **Graphical clients for Linux, macOS and Windows:** [FileZilla](https://filezilla-project.org/), and on macOS also [Cyberduck](https://cyberduck.io/)
+    - **Linux file managers:** e.g. GNOME Files or Dolphin open `sftp://dietpi@192.168.0.100/` directly, when entered into the address bar
+
+    `curl` checks the server's host key against `~/.ssh/known_hosts`, hence connect once with `ssh` or `sftp` before. E.g. with an SSH key, upload a file into the home directory of the `dietpi` user, and download it again:
+
+    ```sh
+    curl --key ~/.ssh/id_ed25519 -u dietpi: -T file.txt sftp://192.168.0.100/~/
+    curl --key ~/.ssh/id_ed25519 -u dietpi: -o file.txt sftp://192.168.0.100/~/file.txt
+    ```
+
+=== "Mount via SSHFS"
+
+    With SSHFS, a directory of your DietPi system can be mounted on a client via SFTP. All traffic is encrypted, and authentication is done via SSH. Hence, it is a secure alternative to NFS and Samba shares, which also works across the Internet.
+
+    On a Linux client, e.g. Debian based, install SSHFS and mount the DietPi userdata directory into a directory in your home:
+
+    ```sh
+    sudo apt install sshfs
+    mkdir ~/dietpi
+    sshfs dietpi@192.168.0.100:/mnt/dietpi_userdata ~/dietpi
+    ```
+
+    Unmount it again with:
+
+    ```sh
+    fusermount3 -u ~/dietpi
+    ```
+
+    For a permanent mount, set up an SSH key for `root` on the client, and connect once as `root` with `ssh` to accept the host key. Then add an entry to `/etc/fstab`, which mounts the share on first access:
+
+    ```
+    dietpi@192.168.0.100:/mnt/dietpi_userdata /mnt/dietpi fuse.sshfs _netdev,x-systemd.automount,IdentityFile=/root/.ssh/id_ed25519,allow_other,reconnect,ServerAliveInterval=15,ServerAliveCountMax=3 0 0
+    ```
+
+    Create the mount point and apply it:
+
+    ```sh
+    sudo mkdir /mnt/dietpi
+    sudo systemctl daemon-reload
+    sudo systemctl restart remote-fs.target
+    ```
+
+    With `allow_other`, all local users can access the mount, and all of them write files as the remote user `dietpi`.
+
+    On macOS, SSHFS is available via [macFUSE](https://macfuse.github.io/), and on Windows via [SSHFS-Win](https://github.com/winfsp/sshfs-win).
 
 ***
 

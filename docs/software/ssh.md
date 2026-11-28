@@ -158,6 +158,49 @@ Remark: You can swap or change your SSH server at any time using *DietPi-Softwar
 
     SFTP access is available out of the box: The [OpenSSH SFTP Server](file_servers.md#openssh-sftp-server) is a dependency of the OpenSSH server, hence it is always installed along with it. `sftp`, `scp`, `sshfs` and clients like WinSCP or FileZilla in SFTP mode can connect with the SSH login credentials, without any further setup.
 
+=== "SFTP chroot"
+
+    The OpenSSH server can restrict a user to SFTP and lock it into a directory, e.g. for a public upload server. The user then has no shell access, cannot use port forwarding, and does not see any files outside of this directory. This is not possible with Dropbear.
+
+    The directory to lock the user into, as well as all its parent directories, must be owned by `root` and must not be writable by group or others. Hence, it cannot be placed below `/mnt/dietpi_userdata`. A subdirectory inside is created for the user to write into.
+
+    Create the user `upload` without shell, with `/files` as start directory, and set a password:
+
+    ```sh
+    useradd -M -d /files -s /usr/sbin/nologin upload
+    passwd upload
+    ```
+
+    Create the directories:
+
+    ```sh
+    mkdir -p /mnt/sftp/upload/files
+    chmod 755 /mnt/sftp /mnt/sftp/upload
+    chown upload:upload /mnt/sftp/upload/files
+    ```
+
+    Create the file `/etc/ssh/sshd_config.d/sftp-jail.conf` with the following content:
+
+    ```
+    Match User upload
+        ChrootDirectory /mnt/sftp/%u
+        ForceCommand internal-sftp
+        AllowTcpForwarding no
+        X11Forwarding no
+        PermitTTY no
+    ```
+
+    Check the configuration and apply it:
+
+    ```sh
+    sshd -t
+    systemctl reload ssh
+    ```
+
+    The user `upload` can now connect via SFTP, SCP or SSHFS. It starts in `/files`, can write files there, but cannot leave `/mnt/sftp/upload`, which it sees as `/`. An SSH login is refused with `This service allows sftp connections only.` Other users are not affected.
+
+    To allow SSH key authentication for this user, add `AuthorizedKeysFile /etc/ssh/authorized_keys/%u` to the `Match` block, and store its public key in `/etc/ssh/authorized_keys/upload`.
+
 === "Windows SFTP/SCP client"
 
     WinSCP will allow you to transfer files and folders on your DietPi device ([WinSCP downloads page](https://winscp.net/eng/download.php)).
