@@ -17,6 +17,7 @@ description: Description of DietPi software options related to social platforms 
 - [**microblog.pub - A self-hosted, single-user, ActivityPub powered microblog**](#microblogpub)
 - [**MediaWiki - A collaboration and documentation platform**](#mediawiki)
 - [**soju - A user-friendly IRC bouncer**](#soju)
+- [**SearXNG - Privacy-respecting metasearch engine**](#searxng)
 
 [//]: # (Include software expandable infoblock)
 --8<---------- "snippet-includes/DietPi-Software_infoblock.md"
@@ -421,5 +422,142 @@ soju is an [IRC bouncer](https://en.wikipedia.org/wiki/IRC_bouncer) – it conne
 
 Official website: <https://soju.im>  
 Source code: <https://git.sr.ht/~emersion/soju>  
+
+***
+
+## SearXNG
+
+SearXNG is a metasearch engine, which aggregates the results of many search services, like Google, Bing, DuckDuckGo or Wikipedia, without tracking or profiling its users.
+
+!!! note "Supported systems"
+    SearXNG is available for ARMv7, ARMv8, x86_64 and RISC-V systems. On RISC-V, its web server Granian needs to be compiled during install, which takes around one hour and requires at least 3 GiB total memory (RAM + swap). `dietpi-software` hence expands the swap size where needed.
+
+![SearXNG logo](../assets/images/dietpi-software-social-searxng.svg){: width="300" height="51" loading="lazy"}
+
+=== "Access to the web interface"
+
+    The web interface is accessible via port **8889**, no login is required:
+
+    - URL: `http://<your.IP>:8889`
+
+    [//]: # (Include Avahi Daemon <hostname>.local access textblock)
+    --8<---------- "snippet-includes/AvahiDaemon-WebInterface-access_infoblock.md"
+
+    The web interface provides an [OpenSearch](https://developer.mozilla.org/en-US/docs/Web/XML/Guides/OpenSearch) description, so SearXNG can be added as search engine in the settings of your browser.
+
+=== "Contact URL"
+
+    During install, you are asked for a contact URL of the instance maintainer, either a website as `https://` URL or an email address as `mailto:` URL, e.g. `mailto:admin@example.org`. It is shown at the bottom of the web interface and sent with requests to search engines which require contact information. For unattended installs, it can be set via `SOFTWARE_SEARXNG_CONTACT_URL` in `/boot/dietpi.txt`.
+
+    If no contact URL is given, the Wikipedia, Wikidata and OpenStreetMap engines are disabled, as required by the [Wikimedia User-Agent policy](https://foundation.wikimedia.org/wiki/Policy:Wikimedia_Foundation_User-Agent_Policy). It can be added later by removing the `#` in front of the `general` block in the settings file, see the **Configuration** tab, setting your contact URL and restarting the service:
+
+    ```yaml
+    general:
+      contact_url: "mailto:admin@example.org"
+    ```
+
+    ```sh
+    systemctl restart searxng
+    ```
+
+=== "Limiter"
+
+    The [limiter](https://docs.searxng.org/admin/searx.limiter.html) protects SearXNG against bots and excessive requests, e.g. when it is accessible from the internet. It uses Redis as database. When installing SearXNG via `dietpi-software` menu, you are asked whether to enable it, and [Redis](databases.md#redis) is installed along with it. For unattended installs, it can be enabled via `SOFTWARE_SEARXNG_LIMITER=1` in `/boot/dietpi.txt`.
+
+    !!! note "The limiter applies to all clients"
+        The limiter applies to clients in the local network as well. It blocks requests from non-browser clients, e.g. `curl`, and limits the number of search requests per client.
+
+    To enable the limiter later, install Redis, add the `searxng` user to the `redis` group to allow access to its UNIX socket, and uncomment the `limiter` and `valkey` settings in the settings file:
+
+    ```sh
+    dietpi-software install redis
+    usermod -aG redis searxng
+    sed -i -e 's/^  #limiter: true/  limiter: true/' -e 's/^#valkey:/valkey:/' -e 's/^#  url: unix:/  url: unix:/' /mnt/dietpi_userdata/searxng/settings.yml
+    systemctl restart searxng
+    ```
+
+=== "Configuration"
+
+    The settings are stored in the following file:
+
+    ```
+    /mnt/dietpi_userdata/searxng/settings.yml
+    ```
+
+    It only contains changes to the [default settings](https://github.com/searxng/searxng/blob/master/searx/settings.yml), like the contact URL, the limiter and a randomly generated secret key. All available options are described in the [official documentation](https://docs.searxng.org/admin/settings/index.html).
+
+    Settings of the web server Granian are stored in the following file:
+
+    ```
+    /mnt/dietpi_userdata/searxng/searxng.env
+    ```
+
+    | Variable | Initial value | Description |
+    |---|---|---|
+    | `GRANIAN_HOST` | `0.0.0.0` | Bind address of the web interface, use `::` to listen on IPv6 as well |
+    | `GRANIAN_PORT` | `8889` | TCP port of the web interface |
+    | `GRANIAN_WORKERS` | `1` | Number of worker processes: Each worker can use another CPU core, but adds ~50-80 MiB idle memory usage. |
+    | `GRANIAN_BLOCKING_THREADS` | `4` (`3` on single-core systems) | Max number of concurrent requests per worker |
+    | `GRANIAN_BLOCKING_THREADS_IDLE_TIMEOUT` | `5m` | Threads are stopped after being idle for this time |
+    | `GRANIAN_WORKERS_KILL_TIMEOUT` | `30s` | Time to wait for workers to stop gracefully before killing them |
+
+    After editing one of the files, restart the service to apply changes:
+
+    ```sh
+    systemctl restart searxng
+    ```
+
+    Both files are created on first install only and preserved on reinstall.
+
+=== "Directories"
+
+    - Install directory: `/opt/searxng`
+    - Python virtual environment: `/opt/searxng/venv`
+    - Data directory: `/mnt/dietpi_userdata/searxng`
+
+=== "Service control"
+
+    SearXNG runs as systemd service `searxng.service`, which can be controlled with the following commands:
+
+    ```sh
+    systemctl status searxng
+    ```
+
+    ```sh
+    systemctl stop searxng
+    ```
+
+    ```sh
+    systemctl start searxng
+    ```
+
+    ```sh
+    systemctl restart searxng
+    ```
+
+=== "View logs"
+
+    Logs are done to the system journal and can be viewed via:
+
+    ```sh
+    journalctl -u searxng
+    ```
+
+=== "Update"
+
+    SearXNG is a rolling release, where every commit to its `master` branch is a release. You can update it to the latest commit by reinstalling it. The settings are preserved:
+
+    ```sh
+    dietpi-software reinstall searxng
+    ```
+
+    The installed version is shown at the bottom of the start page and the search results.
+
+***
+
+Official website: <https://docs.searxng.org/>  
+Official documentation: <https://docs.searxng.org/admin/>  
+Source code: <https://github.com/searxng/searxng>  
+License: [AGPLv3](https://github.com/searxng/searxng/blob/master/LICENSE)
 
 [Return to the **Optimised Software list**](../software.md)

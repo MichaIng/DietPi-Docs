@@ -243,6 +243,7 @@ description: Overview of ready-to-run DietPi-Software options, cloud & backup se
 - [**microblog.pub - A self-hosted, single-user, ActivityPub powered microblog**](software/social.md#microblogpub)
 - [**MediaWiki - A collaboration and documentation platform**](software/social.md#mediawiki)
 - [**soju - A user-friendly IRC bouncer**](software/social.md#soju)
+- [**SearXNG - Privacy-respecting metasearch engine**](software/social.md#searxng)
 
 ## [SSH Server](software/ssh.md)
 

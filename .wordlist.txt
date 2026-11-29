@@ -69,6 +69,7 @@ bcm
 BeagleBone
 Beelink
 binfmt
+Bing
 BirdNET
 Bitcoin
 Bitwarden
@@ -185,6 +186,7 @@ dropdown
 DSI
 DSN
 DuckDNS
+DuckDuckGo
 DVB
 DVFS
 DXX
@@ -273,6 +275,7 @@ GPL
 GPLv
 GPT
 Grafana
+Granian
 Griesemer
 GStreamer
 GTK
@@ -427,6 +430,7 @@ MCrcon
 mDNS
 MediaWiki
 Mendis
+metasearch
 Meveric
 MiB
 MiBs
@@ -527,6 +531,8 @@ oneshot
 ONNX
 OOTB
 OPcache
+OpenSearch
+OpenStreetMap
 OrangePi
 OpenBazaar
 OpenGL
@@ -690,6 +696,7 @@ SDN
 SDR
 SDRAM
 SDRs
+SearXNG
 selectable
 Servarr
 serverless
@@ -900,6 +907,7 @@ WH
 WhoDB
 WHOIS
 Widevine
+Wikidata
 wikimedia
 Winamp
 WinBtrfs
