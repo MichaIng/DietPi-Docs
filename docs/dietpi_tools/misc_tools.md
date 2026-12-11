@@ -64,7 +64,7 @@ dietpi-survey
 
     - No private data is sent. No one can identify you. No IP address is obtained.
     - DietPi Survey is an ***Opt-in*** system, which means that it won't send any data without your explicit interactive permission.
-    - On your first interactive login on a fresh DietPi system, you will be asked once for the *Opt-in*/*Opt-out* mode.
+    - On a fresh DietPi system, you will be asked once for the *Opt-in*/*Opt-out* mode, at the end of the first run setup.
     - The transmitted data allows the DietPi project team to achieve the best future possible experience for everyone to
         - focus and improve especially popular areas,
         - ensure the most common devices and software titles will receive support and improvements,
