@@ -1134,7 +1134,7 @@ You can change the password again later by typing `passwd` at the terminal or al
 
 ![dietpi-password](assets/images/dietpi-password-01.jpg "Change default password dialog"){: width="643" height="386" loading="lazy"}
 
-At the end of the first run setup, after the optional software selection and installs, DietPi will ask you to confirm whether you would like to enable user analytics.
+During the first run setup, DietPi will also ask you to confirm whether you would like to enable user analytics.
 
 !!! info "DietPi Survey"
     DietPi Survey is **optional, and not enabled by default**. It is anonymous, secured and requires a minimal data transfer. ALL the shared details are published on the [dietpi.com/survey](https://dietpi.com/survey/){: class="nospellcheck"} page. Checkout and see how DietPi is used!
