@@ -77,6 +77,7 @@ blocklist
 blocklists
 Bluesky
 Bluetooth
+BlueZ
 Blynk
 Bonjour
 bootable
@@ -90,6 +91,7 @@ Bticino
 Btrfs
 BubbleUPnP
 BugReport
+BusyBox
 CactiChameleon
 CalDAV
 CardDAV
@@ -129,6 +131,7 @@ Coturn
 CouchPotato
 COVID
 CPUFreq
+cpuinfo
 CRC
 CRDA
 cron
@@ -338,6 +341,7 @@ iptables
 IPv
 IPVanish
 ISA
+ISC
 IWAD
 IWADs
 iZotope
@@ -427,6 +431,7 @@ MCrcon
 mDNS
 MediaWiki
 Mendis
+metasearch
 Meveric
 MiB
 MiBs
@@ -484,6 +489,7 @@ nd
 Netdata
 netmask
 Nextcloud
+NextExplorer
 NFS
 nftables
 Nginx
@@ -520,6 +526,7 @@ Ollama
 oldoldstable
 OLED
 Oldschool
+onboarding
 ondemand
 Ondrej
 OneLogin
@@ -652,6 +659,7 @@ RK
 Rockchip
 Rockchip's
 ROCKPro
+ROMs
 Roon
 Roon's
 rootfs
@@ -690,6 +698,7 @@ SDN
 SDR
 SDRAM
 SDRs
+SearXNG
 selectable
 Servarr
 serverless
@@ -702,7 +711,9 @@ ShareAlike
 Shenzhen
 Shoutcast
 SickRage
+SIGINT
 Signalyst
+SIGTERM
 SlimDevices
 SliMP
 SlimServer
@@ -803,6 +814,7 @@ TTS
 TTL
 TTY
 Tumblr
+Tvheadend
 Tyrian
 uae
 UART
@@ -812,7 +824,9 @@ Ubooquity
 udev
 UDP
 UEFI
+UHS
 UI
+UID
 ULA
 umask
 unauthorise
@@ -938,6 +952,7 @@ Zeroconf
 ZeroPi
 ZeroTier
 ZFS
+Zigbee
 zlib
 ZMusic
 zr
