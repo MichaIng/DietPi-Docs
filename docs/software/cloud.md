@@ -21,6 +21,7 @@ description: Description of DietPi software options related to cloud and backup 
 - [**FuguHub - Your Own Personal Cloud Server**](#fuguhub)
 - [**File Browser - Light web based file manager with sharing features**](#file-browser)
 - [**HomeBox - Self-hosted home inventory and organisation system**](#homebox)
+- [**Yuvomi - Self-hosted family planner with calendar, tasks, meals, shopping and budget**](#yuvomi)
 - [**Rclone - Utility to sync your files to cloud storages**](#rclone)
 - [**Restic - Fast, efficient and secure command-line backup program**](#restic)
 - [**Immich - Self-hosted photo and video management solution**](#immich)
@@ -97,7 +98,7 @@ ownCloud Infinite Scale (oCIS) is the new file sync & share platform that will b
     Update ownCloud Infinite Scale with a reinstall, which preserves existing data and configs:
 
     ```sh
-    dietpi-software reinstall 47
+    dietpi-software reinstall ocis
     ```
 
     Manual migration steps might be needed between major version upgrades. See the related official migration docs before upgrading: <https://doc.owncloud.com/ocis/latest/migration/upgrading-ocis.html#introduction>
@@ -156,7 +157,7 @@ Nextcloud gives you access to all your files wherever you are. Store your docume
     1. If not done yet, install Fail2Ban:
 
         ```sh
-        dietpi-software install 73
+        dietpi-software install fail2ban
         ```
 
     1. Set options in the ***Nextcloud configuration file***, typically `/var/www/nextcloud/config/config.php`:
@@ -272,26 +273,30 @@ Nextcloud gives you access to all your files wherever you are. Store your docume
     The Nextcloud admin panel includes a check for sufficient OPcache settings and in case shows a recommendation for settings to apply. If such appears, we recommend to apply them with an own configuration file, e.g.:
 
     ```sh
-    echo -e '; Custom Nextcloud OPcache settings\n; priority=99\nopcache.memory_consumption=128' > /etc/php/7.4/mods-available/custom.ini
+    php_version=$(php -r 'echo PHP_MAJOR_VERSION.".".PHP_MINOR_VERSION;')
+    echo -e '; Custom Nextcloud OPcache settings\n; priority=99\nopcache.memory_consumption=128' > "/etc/php/$php_version/mods-available/custom.ini"
     phpenmod custom
+    systemctl restart "php$php_version-fpm"
     ```
 
-    You can watch the actual usage with the pre-installed [opcache-gui](https://github.com/amnuts/opcache-gui){:class="nospellcheck"} by @amnuts.
+    The first line detects the PHP version, which is 8.2 on Debian Bookworm and 8.4 on Debian Trixie and newer. The last line restarts PHP-FPM, so that the new settings are applied. Afterwards, the Nextcloud admin panel shows whether the OPcache settings are sufficient.
 
-    - URL: `http://<your.IP>/opcache.php`
+    **What shall I do about the missing `imagick` PHP module?**
 
-    ![OPcache statistics page](../assets/images/OpCache_php_output.png "Nextcloud OPcache statistics output"){: width="700" height="976" loading="lazy"}
+    After a fresh install via `dietpi-software`, the Nextcloud admin panel shows a warning about the missing `imagick` PHP module. We propose to ignore it: `imagick` is not needed at all and a subject of discussion about security issues.  
+    If you must mute this warning, you can install the module manually:
 
-    The dialog shows the cache status as well as the settings.
+    - Debian Trixie and newer:
 
-    **What shall I do about missing `bcmath`, `gmp` and `imagick` PHP modules?**
+        ```sh
+        sudo apt install php-imagick libmagickcore-7.q16-10-extra
+        ```
 
-    After a fresh install via `dietpi-software`, the Nextcloud admin panel shows warnings about three missing modules. We propose to ignore them: `imagick` is not needed at all and a subject of discussion about security issues, `bcmath` and `gmp` are required only if you want to use the WebAuthn passwordless authentication with Nextcloud.  
-    If you must mute those warnings, you can install the modules manually:
+    - Debian Bookworm:
 
-    ```sh
-    sudo apt install php-bcmath php-gmp php-imagick libmagickcore-6.q16-6-extra
-    ```
+        ```sh
+        sudo apt install php-imagick libmagickcore-6.q16-6-extra
+        ```
 
     The `imagick` related warning can be solved alternatively by disabling the `Theming` app (in the Nextcloud apps settings), if no manual theming is done to the Nextcloud instance anyway.
 
@@ -418,7 +423,7 @@ Clients are available for Windows, macOS, Linux and FreeBSD.
     You can easily update UrBackup by reinstalling it. Your settings and data are preserved:
 
     ```sh
-    dietpi-software reinstall 111
+    dietpi-software reinstall urbackupserver
     ```
 
 ***
@@ -489,7 +494,7 @@ See also the [**Git**](programming.md#git) client which is available in `dietpi-
     You can easily update Gogs by reinstalling it. Your settings and data are preserved by this:
 
     ```sh
-    dietpi-software reinstall 49
+    dietpi-software reinstall gogs
     ```
 
 ***
@@ -607,7 +612,7 @@ See also the [**Git**](programming.md#git) client which is available in `dietpi-
     You can easily update Gitea by reinstalling it. Your settings and data are preserved by this:
 
     ```sh
-    dietpi-software reinstall 165
+    dietpi-software reinstall gitea
     ```
 
 ***
@@ -729,7 +734,7 @@ See also the [**Git**](programming.md#git) client which is available in `dietpi-
     You can easily update Forgejo by reinstalling it. Your settings and data are preserved by this:
 
     ```sh
-    dietpi-software reinstall 177
+    dietpi-software reinstall forgejo
     ```
 
 ***
@@ -787,7 +792,7 @@ Backup and sync server with web interface. Extremely lightweight and efficient a
 
     ```sh
     rm -R /opt/syncthing
-    dietpi-software reinstall 50
+    dietpi-software reinstall syncthing
     ```
 
 ***
@@ -1007,7 +1012,7 @@ FuguHub transforms your DietPi device into a secure online storage system, letti
     To update FuguHub, simply reinstall it:
 
     ```sh
-    dietpi-software reinstall 161
+    dietpi-software reinstall fuguhub
     ```
 
     All your settings and data will be preserved.
@@ -1103,7 +1108,7 @@ Access and manage your data from anywhere via browser with this lightweight remo
     You can easily update File Browser by reinstalling it. Your settings and data are preserved by this:
 
     ```sh
-    dietpi-software reinstall 198
+    dietpi-software reinstall filebrowser
     ```
 
 ***
@@ -1127,7 +1132,7 @@ Rclone is a command-line program to manage files on cloud storage. It is a featu
     Rclone can be updated by simply reinstalling it:
 
     ```sh
-    dietpi-software reinstall 202
+    dietpi-software reinstall rclone
     ```
 
 ***
@@ -1169,6 +1174,10 @@ License: [BSD 2-Clause](https://github.com/restic/restic/blob/master/LICENSE)
 ## Immich
 
 Immich is a self-hosted photo and video management solution. It provides a fast backup tool, allowing you to browse, search and organise your photos and videos without relying on cloud services. It includes features like facial recognition, object tagging, album sharing and a mobile app for automatic backup.
+
+!!! info "System requirements"
+
+    Immich can be installed on Debian Trixie and newer only, since the required `pgvector` PostgreSQL extension is not available as Debian package for Bookworm. It is available for ARMv8 (64-bit) and x86_64 systems only, since the `VectorChord` PostgreSQL extension provides packages for these architectures only.
 
 !!! warning "High resource requirements"
     The Immich build process requires significant memory. `dietpi-software` hence temporarily expands the swap size where needed. On low-memory devices with slow drive, swapping can raise the build time to several hours. Generally, while it is possible, we do not recommend to run Immich on a system with less than 2 GB RAM, or less than 4 GB when running [Immich Machine Learning](#immich-machine-learning) on the same host.
@@ -1251,7 +1260,7 @@ Immich is a self-hosted photo and video management solution. It provides a fast 
 
 === "Machine Learning"
 
-    Machine Learning (ML) features in Immich require the **Immich Machine Learning** server (software option **216**). Refer to the [Immich Machine Learning](#immich-machine-learning) section for installation and configuration details.
+    Machine Learning (ML) features in Immich require the **Immich Machine Learning** server (software ID `immichml`). Refer to the [Immich Machine Learning](#immich-machine-learning) section for installation and configuration details.
 
     When both Immich and the ML server are installed on the same device, `dietpi-software` automatically activates the ML connection in the Immich environment file. No manual configuration is needed.
 
@@ -1260,7 +1269,7 @@ Immich is a self-hosted photo and video management solution. It provides a fast 
     You can update Immich by reinstalling it. Your data and configuration are preserved:
 
     ```sh
-    dietpi-software reinstall 215
+    dietpi-software reinstall immich
     ```
 
 ***
@@ -1272,7 +1281,11 @@ License: [AGPLv3](https://github.com/immich-app/immich/blob/main/LICENSE)
 
 ## Immich Machine Learning
 
-The Immich Machine Learning server adds facial recognition and smart search via CLIP embeddings to your Immich installation. It can be installed on the same device as Immich (option **215**) or on a separate machine for distributed deployments.
+The Immich Machine Learning server adds facial recognition and smart search via CLIP embeddings to your Immich installation. It can be installed on the same device as Immich (software ID `immich`) or on a separate machine for distributed deployments.
+
+!!! info "System requirements"
+
+    Immich Machine Learning can be installed on Debian Trixie only, since it requires Python 3.12 or newer (Debian Bookworm ships Python 3.11), while the used machine learning models do not support Python 3.14 yet (shipped with Debian Forky). It is available for ARMv8 (64-bit) and x86_64 systems only, since the required `onnxruntime` Python package is available for these architectures only.
 
 !!! warning "High memory demand"
     The Immich ML server requires substantial memory at runtime. `dietpi-software` hence expands the swap size where needed. Generally, while it is possible, we do not recommend to run Immich ML on a system with less than 2 GB RAM, or less than 4 GB when running [Immich Machine Learning](#immich-machine-learning) on the same host.
@@ -1341,7 +1354,7 @@ The Immich Machine Learning server adds facial recognition and smart search via 
     You can update Immich Machine Learning by reinstalling it. Your data and configuration are preserved:
 
     ```sh
-    dietpi-software reinstall 216
+    dietpi-software reinstall immichml
     ```
 
 ***
@@ -1389,7 +1402,7 @@ HomeBox is a self-hosted home inventory and organisation system. It helps you ke
     You can update HomeBox by reinstalling it. Your database and settings are preserved:
 
     ```sh
-    dietpi-software reinstall 219
+    dietpi-software reinstall homebox
     ```
 
 === "HTTPS access via reverse proxy"
@@ -1549,6 +1562,134 @@ Official documentation: <https://homebox.software/>
 Source code: <https://github.com/sysadminsmedia/homebox>  
 License: [AGPLv3](https://github.com/sysadminsmedia/homebox/blob/main/LICENSE)
 
+## Yuvomi
+
+Yuvomi is a self-hosted family planner with a web interface. It combines calendar, tasks, meal planning, shopping lists, budget, notes, contacts, documents and more in a single application, which can be added to the home screen of mobile devices as well. Every family member gets their own account, and access to each module can be configured per family role.
+
+!!! info "Supported systems"
+    Yuvomi is available for ARMv8 (64-bit) and x86_64 systems only, since the native modules it depends on for the database and password hashing ship pre-compiled binaries for these architectures only.
+
+![Yuvomi logo](../assets/images/yuvomi.svg){: width="150" height="150" loading="lazy"}
+
+=== "Access to the web interface"
+
+    The web interface is accessible via port **3004**:
+
+    - URL: `http://<your.IP>:3004`
+
+    On first access, you will be prompted to create the admin account. Other family members can then be invited via invite link, created by the admin.
+
+    For access from the Internet, and to receive push notifications, see the **HTTPS access via reverse proxy** tab.
+
+    [//]: # (Include Avahi Daemon <hostname>.local access textblock)
+    --8<---------- "snippet-includes/AvahiDaemon-WebInterface-access_infoblock.md"
+
+=== "Database encryption and backups"
+
+    The Yuvomi database is encrypted. On first start, Yuvomi generates the database encryption key and session secret, and stores them in `/mnt/dietpi_userdata/yuvomi/.secrets`. The encryption key can be shown in the web interface as well, via **Settings > Household > Backup and restore**.
+
+    !!! warning "Keep a backup of the encryption key"
+        Without the encryption key, the database and Yuvomi backups cannot be opened anymore. If the key gets lost or damaged, there is no way to recover it. It is hence strongly advised to backup the key, or the whole `/mnt/dietpi_userdata/yuvomi` directory, right after the initial setup of your instance, e.g. via [DietPi-Backup](../dietpi_tools/system_maintenance.md#dietpi-backup-backuprestore){:class="nospellcheck"}, and to note down the key at a safe place.
+
+    Yuvomi can create manual and scheduled backups via its web interface, which are stored in `/mnt/dietpi_userdata/yuvomi/backups`, and can optionally be uploaded to a WebDAV server. These backups are encrypted with the same key.
+
+=== "Configuration"
+
+    The configuration is stored in the following environment file:
+
+    ```
+    /mnt/dietpi_userdata/yuvomi/yuvomi.env
+    ```
+
+    It is pre-populated with the following options:
+
+    | Variable | Initial value | Description |
+    |---|---|---|
+    | `PORT` | `3004` | TCP port of the web interface |
+    | `BIND_ADDRESS` | *(commented: all interfaces)* | Address to listen on, e.g. `127.0.0.1` for access via a reverse proxy on the same host only |
+    | `TRUST_PROXY` | `loopback` | Proxies which are trusted to pass the client IP via `X-Forwarded-For` header |
+    | `SESSION_SECURE` | *(commented: `false`)* | Set to `true` if Yuvomi is accessed via HTTPS |
+    | `DB_PATH` | `/mnt/dietpi_userdata/yuvomi/yuvomi.db` | Database file |
+    | `BACKUP_DIR` | `/mnt/dietpi_userdata/yuvomi/backups` | Backups directory |
+    | `MODULES_DIR` | `/mnt/dietpi_userdata/yuvomi/modules` | Extension modules directory |
+    | `LOG_LEVEL` | *(commented: `info`)* | Log level: `debug`, `info`, `warn` or `error` |
+    | `WEATHER_LAT`, `WEATHER_LON`, `WEATHER_CITY` | *(commented: empty)* | Location for the weather widget |
+
+    All available options are described in the [example environment file](https://github.com/ulsklyc/yuvomi/blob/main/.env.example) of the project. After editing the file, restart the service to apply changes:
+
+    ```sh
+    systemctl restart yuvomi
+    ```
+
+    The file is preserved on reinstall.
+
+=== "HTTPS access via reverse proxy"
+
+    Yuvomi runs its own web server on plain HTTP. For secure access from the Internet, and for push notifications, which require HTTPS, it can be run behind a webserver (Apache, Nginx or Lighttpd) with a Let's Encrypt certificate created via [DietPi-LetsEncrypt](../dietpi_tools/software_installation.md#dietpi-letsencrypt){:class="nospellcheck"}. Configure the webserver to proxy requests to `http://127.0.0.1:3004`, including WebSocket upgrades. An Nginx example is provided by the project: <https://github.com/ulsklyc/yuvomi/blob/main/nginx.conf.example>
+
+    Then adjust the following options in the configuration file and restart the service:
+
+    ```sh
+    G_CONFIG_INJECT 'SESSION_SECURE=' 'SESSION_SECURE=true' /mnt/dietpi_userdata/yuvomi/yuvomi.env
+    systemctl restart yuvomi
+    ```
+
+    - `TRUST_PROXY=loopback` is set by default, which trusts a reverse proxy running on the same host. If the reverse proxy runs on another host, set its IP address or subnet instead.
+    - To allow access via the reverse proxy only, set `BIND_ADDRESS=127.0.0.1`.
+
+=== "Directories"
+
+    - Install directory: `/opt/yuvomi`
+    - Data directory: `/mnt/dietpi_userdata/yuvomi`
+    - Configuration file: `/mnt/dietpi_userdata/yuvomi/yuvomi.env`
+    - Database: `/mnt/dietpi_userdata/yuvomi/yuvomi.db`
+    - Encryption key and session secret: `/mnt/dietpi_userdata/yuvomi/.secrets`
+    - Backups: `/mnt/dietpi_userdata/yuvomi/backups`
+    - Extension modules: `/mnt/dietpi_userdata/yuvomi/modules`
+
+=== "Service control"
+
+    Yuvomi runs as systemd service `yuvomi`. It can be controlled with the following commands:
+
+    ```sh
+    systemctl status yuvomi
+    ```
+
+    ```sh
+    systemctl stop yuvomi
+    ```
+
+    ```sh
+    systemctl start yuvomi
+    ```
+
+    ```sh
+    systemctl restart yuvomi
+    ```
+
+=== "View logs"
+
+    ```sh
+    journalctl -u yuvomi
+    ```
+
+=== "Update"
+
+    You can update Yuvomi to the latest version by reinstalling it. Your database, backups and configuration are preserved:
+
+    ```sh
+    dietpi-software reinstall yuvomi
+    ```
+
+    `dietpi-software` asks whether to create a backup before the reinstall. It is advised to confirm this, or to create a backup via the Yuvomi web interface before.
+
+***
+
+Official website: <https://yuvomi.cloud/>  
+Installation guide: <https://yuvomi.cloud/install.html>  
+Source code: <https://github.com/ulsklyc/yuvomi>  
+License: [MIT](https://github.com/ulsklyc/yuvomi/blob/main/LICENSE)
+
 ## Paperless-ngx
 
 Paperless-ngx is a document management system that turns your scanned paper documents into a searchable online archive. Documents are processed via OCR, so their text can be found via full-text search, and they can be organised with tags, correspondents and document types, which Paperless-ngx learns to assign automatically.
@@ -1586,6 +1727,25 @@ Paperless-ngx is a document management system that turns your scanned paper docu
         chmod -R g+w /mnt/dietpi_userdata/paperless-ngx/consume
         systemctl restart paperless-consumer
         ```
+
+    !!! note "Allow other local services to write to the consumption directory"
+        Local services which run as their own user, e.g. a scanner button daemon to save scans of a USB scanner, need to be members of the `dietpi` group to write to the consumption directory. Add the service user to the `dietpi` group and restart the service, so it can save its files there and Paperless-ngx can process them:
+
+        ```sh
+        usermod -aG dietpi <user>
+        systemctl restart <service>
+        ```
+
+        Some services start as `root` and switch to their user themselves, without applying its group memberships, e.g. `scanbd`. For those, add the group to the systemd service instead:
+
+        ```sh
+        mkdir -p /etc/systemd/system/scanbd.service.d
+        echo -e '[Service]\nSupplementaryGroups=dietpi' > /etc/systemd/system/scanbd.service.d/dietpi.conf
+        systemctl daemon-reload
+        systemctl restart scanbd
+        ```
+
+        The files must be readable for the `paperless` user, e.g. with mode 644.
 
 === "Configuration"
 

@@ -136,7 +136,7 @@ DietPi-Dashboard is a very lightweight and standalone web interface for monitori
     You can easily update DietPi-Dashboard by reinstalling it and restarting the services for the change to take effect:
 
     ```sh
-    dietpi-software reinstall 200
+    dietpi-software reinstall dietpidashboard
     systemctl restart dietpi-dashboard-frontend
     systemctl restart dietpi-dashboard-backend
     ```
@@ -332,6 +332,10 @@ Official website: <https://github.com/XavierBerger/RPi-Monitor>.
 ## Netdata
 
 Netdata is a slick and feature-rich system stats monitor, with web interface.
+
+!!! info "Available on Debian Bookworm only"
+
+    Netdata can be installed on Debian Bookworm systems only, since the Debian `netdata` package is not available for Debian Trixie and newer: <https://bugs.debian.org/1107082>
 
 ![Netdata web interface screenshot](../assets/images/dietpi-software-systemstat-netdata.png "Netdata web interface dialog"){: width="500" height="260" loading="lazy"}
 
@@ -568,7 +572,7 @@ Portainer simplifies your Docker container management via Portainer web interfac
     To update Portainer, simply reinstall it:
 
     ```sh
-    dietpi-software reinstall 185
+    dietpi-software reinstall portainer
     ```
 
 ***
@@ -582,6 +586,8 @@ Open-source license: [zlib](https://github.com/portainer/portainer/blob/develop/
 Podman is a daemonless container engine to develop, manage and run containers. Its command line interface is compatible with the Docker CLI, so most `docker` commands work the same with `podman`, and the same container images can be used.
 
 Unlike Docker, Podman does not need a background service: Containers are started as regular processes, and can be managed as individual systemd units. This makes Podman a lightweight alternative to [Docker](#docker), especially on low-end systems.
+
+![Podman logo](../assets/images/podman.svg){: width="300" height="80" loading="lazy"}
 
 === "Run containers as systemd units"
 
@@ -881,7 +887,7 @@ On Raspberry Pi SBCs, this software will include the [Raspberry Pi Exporter](htt
     Prometheus Node Exporter can be updated by simply reinstalling it:
 
     ```sh
-    dietpi-software reinstall 99
+    dietpi-software reinstall prometheusexporter
     ```
 
 ***
@@ -965,7 +971,7 @@ Prometheus is an open-source monitoring system and time series database. It scra
     Prometheus can be updated by simply reinstalling it:
 
     ```sh
-    dietpi-software reinstall 218
+    dietpi-software reinstall prometheus
     ```
 
 ***
@@ -1035,7 +1041,7 @@ Homer is a modern and lightweight dashboard & homepage for your services
     To update Homer simply re-run the installer by executing
 
     ```sh
-    dietpi-software reinstall 205
+    dietpi-software reinstall homer
     ```
 
     Remark: The `dietpi-software` script update procedure preserves the file `config.yml` automatically, there is no necessity for the user to do a restore manually.
@@ -1249,7 +1255,7 @@ Uptime Kuma is a fancy self-hosted monitoring tool.
     To update Uptime Kuma simply re-run the installer by executing
 
     ```sh
-    dietpi-software reinstall 176
+    dietpi-software reinstall uptimekuma
     ```
 
 ***

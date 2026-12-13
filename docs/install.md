@@ -596,12 +596,12 @@ Select the following tabs for the installation description of your target.
         - The network is managed by Proxmox: The network settings of the container (DHCP or static IP address) apply as they are set in the Proxmox web interface. Change them there and not via `dietpi-network` inside the container.
         - The hostname of the container is used as DietPi hostname.
         - An SSH public key given in the advanced settings is applied for the `root` user, so that a key based SSH login works right after the first run setup.
-        - A root password given in the advanced settings becomes the DietPi global password, hence the password of the users `root` and `dietpi`. Without it, both users get the default password `dietpi`, and the container console logs in automatically as `root`, like with every container of the helper scripts.
+        - A root password given in the advanced settings becomes the DietPi global password, hence the password of the users `root` and `dietpi`. Without it, both users get the default password `dietpi`, which the login prompt of the container console shows until the first run setup has finished.
         - The container is unprivileged with nesting enabled, the defaults of the helper scripts.
 
     <h2>2. Go through the first run setup</h2>
 
-    When the script has finished, the container has already been restarted. Select it in the left side navigation of the Proxmox web interface and click the **Console** button: Without a root password, the console logs in automatically, else log in as `root` with the chosen password. The DietPi first run setup then starts, as described in the [First logon](#4-first-logon-on-dietpi) section below.  
+    When the script has finished, the container has already been restarted. Select it in the left side navigation of the Proxmox web interface and click the **Console** button and log in as `root` with the password `dietpi` or the one chosen in the advanced settings. The DietPi first run setup then starts, as described in the [First logon](#4-first-logon-on-dietpi) section below.  
     Alternatively you can connect to the container via SSH with the user `root` and the password `dietpi` (or the chosen one), or with the SSH key given in the advanced settings.
 
     !!! info "Automated first run setup"
@@ -1126,20 +1126,20 @@ A login prompt will appear. Use the initial credentials:
     ssh root@dietpi
     ```
 
-DietPi will then immediately begin to search for and install updated software packages, which will take some time to complete.
-
-Once the packages have been updated, DietPi will ask you to confirm whether you would like to enable user analytics.
-
-!!! info "DietPi Survey"
-    DietPi Survey is **optional, and not enabled by default**. It is anonymous, secured and requires a minimal data transfer. ALL the shared details are published on the [dietpi.com/survey](https://dietpi.com/survey/){: class="nospellcheck"} page. Checkout and see how DietPi is used!
-
-![dietpi-data](assets/images/dietpi-data-policy.jpg "DietPi-Survey Opt IN / Opt OUT dialog"){: width="642" height="385" loading="lazy"}
+DietPi will then immediately begin to search for and install updated software packages, which will take some time to complete. If a kernel upgrade was installed, the system reboots automatically, and the first run setup continues after you log in again.
 
 The default DietPi password is public, so you’ll be asked to change this at the next stage for both the `root` and `dietpi` user accounts. Select OK and hit ++enter++, then provide your password (twice) to confirm.
 
 You can change the password again later by typing `passwd` at the terminal or also via the command line script `dietpi-config` (within the "Security options").
 
 ![dietpi-password](assets/images/dietpi-password-01.jpg "Change default password dialog"){: width="643" height="386" loading="lazy"}
+
+During the first run setup, DietPi will also ask you to confirm whether you would like to enable user analytics.
+
+!!! info "DietPi Survey"
+    DietPi Survey is **optional, and not enabled by default**. It is anonymous, secured and requires a minimal data transfer. ALL the shared details are published on the [dietpi.com/survey](https://dietpi.com/survey/){: class="nospellcheck"} page. Checkout and see how DietPi is used!
+
+![dietpi-data](assets/images/dietpi-data-policy.jpg "DietPi-Survey Opt IN / Opt OUT dialog"){: width="642" height="385" loading="lazy"}
 
 ## 5. Further steps
 
