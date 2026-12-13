@@ -67,6 +67,7 @@ description: Overview of ready-to-run DietPi-Software options, cloud & backup se
 - [**vaultwarden - Unofficial Bitwarden password manager server written in Rust**](software/cloud.md#vaultwarden)
 - [**FuguHub - Your Own Personal Cloud Server**](software/cloud.md#fuguhub)
 - [**File Browser - Light web based file manager with sharing features**](software/cloud.md#file-browser)
+- [**NextExplorer - Modern, self-hosted web file explorer with sharing, previews and access rules**](software/cloud.md#nextexplorer)
 - [**Rclone - Utility to sync your files to cloud storages**](software/cloud.md#rclone)
 - [**Restic - Fast, efficient and secure command-line backup program**](software/cloud.md#restic)
 - [**Immich - Self-hosted photo and video management solution**](software/cloud.md#immich)
