@@ -1137,19 +1137,19 @@ NextExplorer is a modern, self-hosted file explorer with a web interface. Like F
 
     NextExplorer requires passwords with at least 6 characters. If your global software password is shorter, it is repeated until this length is reached, e.g. `dietpi` stays `dietpi`, but `test` becomes `testtest`.
 
-    The admin account is created on the first install only. Changing the global software password later does not change it: change the password in the web interface instead, via the user menu.
+    The admin account is created on the first install only. Changing the global software password later does not change it: change the password in the web interface instead, via **Account > Settings > Change Password** at the bottom of the sidebar.
 
     [//]: # (Include Avahi Daemon <hostname>.local access textblock)
     --8<---------- "snippet-includes/AvahiDaemon-WebInterface-access_infoblock.md"
 
 === "Volumes and access rules"
 
-    Each directory inside `/mnt` is shown as a volume in the web interface, e.g. `dietpi_userdata` or a mounted USB drive. By default, all users can see all volumes. You can restrict this in the admin settings of the web interface via access rules, which can hide a directory or make it read-only for all users, optionally including admins.
+    Each directory inside `/mnt` is shown as a volume in the web interface, e.g. `dietpi_userdata` or a mounted USB drive. By default, all users can see all volumes. You can restrict this in the web interface via **Account > Settings > Access Control**. Folder rules there can hide a directory or make it read-only for all users, optionally including admins. Volumes which the `nextexplorer` user cannot write to are shown as read-only anyway.
 
-    DietPi adds an access rule which hides `dietpi_userdata/nextexplorer`, as it contains the NextExplorer database and cache.
+    DietPi adds a folder rule which hides `dietpi_userdata/nextexplorer`, as it contains the NextExplorer database and cache.
 
     !!! warning "Check which volumes your users can see"
-        Directories inside `/mnt` which are not meant to be shared, like a [DietPi-Backup](../dietpi_tools/system_maintenance.md#dietpi-backup-backuprestore){:class="nospellcheck"} target at `/mnt/dietpi-backup`, are shown as volumes as well. Files are accessed as the `nextexplorer` user, so only files readable for this user can be opened. Still, it is advised to hide such directories via access rules, before you create accounts for other users.
+        Directories inside `/mnt` which are not meant to be shared, like a [DietPi-Backup](../dietpi_tools/system_maintenance.md#dietpi-backup-backuprestore){:class="nospellcheck"} target at `/mnt/dietpi-backup`, are shown as volumes as well. Files are accessed as the `nextexplorer` user, so only files readable for this user can be opened. Still, it is advised to hide such directories via folder rules, before you create accounts for other users.
 
     To show another directory as volume root, change `VOLUME_ROOT` in the configuration file (see the **Configuration** tab). For a path outside of `/mnt`, write access needs to be granted to the service as well:
 
@@ -1164,7 +1164,7 @@ NextExplorer is a modern, self-hosted file explorer with a web interface. Like F
     ReadWritePaths=/path/to/directory
     ```
 
-    The access rule path for the NextExplorer data is relative to `VOLUME_ROOT`, so adjust it in the admin settings after changing `VOLUME_ROOT`, if needed.
+    The folder rule path for the NextExplorer data is relative to `VOLUME_ROOT`, so adjust it in **Access Control** after changing `VOLUME_ROOT`, if needed.
 
     The `nextexplorer` user is a member of the `dietpi` group, hence it can create and edit files in directories which are writable for this group, like the directories of other DietPi software in `/mnt/dietpi_userdata`.
 
@@ -1185,7 +1185,7 @@ NextExplorer is a modern, self-hosted file explorer with a web interface. Like F
     | `TERMINAL_ENABLED` | *(commented: `false`)* | Web terminal, see the **Web terminal** tab |
     | `OIDC_CLIENT_SECRET`, `ONLYOFFICE_SECRET`, `COLLABORA_SECRET` | *(commented)* | Secrets for single sign-on and online document editing |
 
-    Most other settings can be changed in the admin settings of the web interface. All available options are described in the official documentation: <https://cerede2000.github.io/NextExplorer/configuration/environment.html>
+    Most other settings can be changed in the web interface via **Account > Settings**. All available options are described in the official documentation: <https://cerede2000.github.io/NextExplorer/configuration/environment.html>
 
     After editing the file, restart the service to apply changes:
 
@@ -1211,7 +1211,7 @@ NextExplorer is a modern, self-hosted file explorer with a web interface. Like F
 
 === "Trash and file versions"
 
-    Deleted files are moved to a trash, and earlier versions of edited files are kept. Both are stored in hidden `.nextexplorer` directories inside each volume, e.g. `/mnt/dietpi_userdata/.nextexplorer`. They can be managed in the web interface.
+    Deleted files are moved to a trash, and earlier versions of edited files are kept. Both are stored in hidden `.nextexplorer` directories inside each volume, e.g. `/mnt/dietpi_userdata/.nextexplorer`. The trash can be opened via **Trash** in the sidebar, and its retention and the number of kept versions can be adjusted via **Account > Settings > Trash and versions**.
 
     When NextExplorer is uninstalled, `dietpi-software` lists these directories and asks which of them to remove. Directories which are not selected are kept, including all files in their trash.
 
