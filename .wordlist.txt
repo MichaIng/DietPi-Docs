@@ -42,6 +42,7 @@ ARP
 ASUS
 ATAPI
 Atheros
+ATSC
 audiobook
 audiobooks
 Audiophonics
@@ -311,6 +312,7 @@ htop
 HQPlayer
 HSTS
 HTPC
+HTSP
 HTTPS
 Icecast
 ICMP
@@ -335,6 +337,7 @@ IPP
 IPs
 IPsec
 iptables
+IPTV
 IPv
 IPVanish
 ISA
@@ -803,6 +806,7 @@ TTS
 TTL
 TTY
 Tumblr
+Tvheadend
 Tyrian
 uae
 UART
@@ -865,6 +869,7 @@ virtualiser
 virtualisers
 VisionFive
 VLAN
+VLC
 VM
 VMDK
 VMs
