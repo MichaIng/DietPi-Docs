@@ -1151,7 +1151,7 @@ NextExplorer is a modern, self-hosted file explorer with a web interface. Like F
     DietPi adds a folder rule which hides `dietpi_userdata/nextexplorer`, as it contains the NextExplorer database and cache.
 
     !!! warning "Check which volumes your users can see"
-        Directories inside `/mnt` which are not meant to be shared, like a [DietPi-Backup](../dietpi_tools/system_maintenance.md#dietpi-backup-backuprestore){:class="nospellcheck"} target at `/mnt/dietpi-backup`, are shown as volumes as well. Files are accessed as the `nextexplorer` user, so only files readable for this user can be opened. Still, it is advised to hide such directories via folder rules, before you create accounts for other users.
+        Directories inside `/mnt` which are not meant to be shared, like a [`dietpi-backup`](../dietpi_tools/system_maintenance.md#dietpi-backup-backuprestore){:class="nospellcheck"} target at `/mnt/dietpi-backup`, are shown as volumes as well. Files are accessed as the `nextexplorer` user, so only files readable for this user can be opened. Still, it is advised to hide such directories via folder rules, before you create accounts for other users.
 
     To show another directory as volume root, change `VOLUME_ROOT` in the configuration file (see the **Configuration** tab). For a path outside of `/mnt`, write access needs to be granted to the service as well:
 
@@ -1738,7 +1738,7 @@ Yuvomi is a self-hosted family planner with a web interface. It combines calenda
     The Yuvomi database is encrypted. On first start, Yuvomi generates the database encryption key and session secret, and stores them in `/mnt/dietpi_userdata/yuvomi/.secrets`. The encryption key can be shown in the web interface as well, via **Settings > Household > Backup and restore**.
 
     !!! warning "Keep a backup of the encryption key"
-        Without the encryption key, the database and Yuvomi backups cannot be opened anymore. If the key gets lost or damaged, there is no way to recover it. It is hence strongly advised to backup the key, or the whole `/mnt/dietpi_userdata/yuvomi` directory, right after the initial setup of your instance, e.g. via [DietPi-Backup](../dietpi_tools/system_maintenance.md#dietpi-backup-backuprestore){:class="nospellcheck"}, and to note down the key at a safe place.
+        Without the encryption key, the database and Yuvomi backups cannot be opened anymore. If the key gets lost or damaged, there is no way to recover it. It is hence strongly advised to backup the key, or the whole `/mnt/dietpi_userdata/yuvomi` directory, right after the initial setup of your instance, e.g. via [`dietpi-backup`](../dietpi_tools/system_maintenance.md#dietpi-backup-backuprestore){:class="nospellcheck"}, and to note down the key at a safe place.
 
     Yuvomi can create manual and scheduled backups via its web interface, which are stored in `/mnt/dietpi_userdata/yuvomi/backups`, and can optionally be uploaded to a WebDAV server. These backups are encrypted with the same key.
 
