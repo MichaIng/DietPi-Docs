@@ -20,6 +20,7 @@ description: Description of DietPi software options related to cloud and backup 
 - [**vaultwarden - Unofficial Bitwarden password manager server written in Rust**](#vaultwarden)
 - [**FuguHub - Your Own Personal Cloud Server**](#fuguhub)
 - [**File Browser - Light web based file manager with sharing features**](#file-browser)
+- [**NextExplorer - Modern, self-hosted web file explorer with sharing, previews and access rules**](#nextexplorer)
 - [**HomeBox - Self-hosted home inventory and organisation system**](#homebox)
 - [**Yuvomi - Self-hosted family planner with calendar, tasks, meals, shopping and budget**](#yuvomi)
 - [**Rclone - Utility to sync your files to cloud storages**](#rclone)
@@ -1116,6 +1117,152 @@ Access and manage your data from anywhere via browser with this lightweight remo
 Official documentation: <https://filebrowser.org/>  
 Source code: <https://github.com/filebrowser/filebrowser>  
 License: [Apache 2.0](https://github.com/filebrowser/filebrowser/blob/master/LICENSE)
+
+## NextExplorer
+
+NextExplorer is a modern, self-hosted file explorer with a web interface. Like File Browser, it works directly on the files on your drives, so no import or sync is needed. It offers user accounts with access rules per directory, previews and a media gallery for images, videos and documents, full-text search, sharing via links, a trash and earlier versions of files, and resumable uploads of large files.
+
+!!! info "Supported systems"
+    NextExplorer is available for ARMv8 (64-bit) and x86_64 systems only, since the project provides builds for these architectures only.
+
+![NextExplorer logo](../assets/images/dietpi-software-cloud-nextexplorer.svg){: width="150" height="150" loading="lazy"}
+
+=== "Access to the web interface"
+
+    The web interface is accessible via port **5173**:
+
+    - URL = `http://<your.IP>:5173`
+    - Username = `dietpi` (or the email address `dietpi@dietpi.local`)
+    - Password = `<your global software password>`
+
+    NextExplorer requires passwords with at least 6 characters. If your global software password is shorter, it is repeated until this length is reached, e.g. `dietpi` stays `dietpi`, but `test` becomes `testtest`.
+
+    The admin account is created on the first install only. Changing the global software password later does not change it: change the password in the web interface instead, via the user menu.
+
+    [//]: # (Include Avahi Daemon <hostname>.local access textblock)
+    --8<---------- "snippet-includes/AvahiDaemon-WebInterface-access_infoblock.md"
+
+=== "Volumes and access rules"
+
+    Each directory inside `/mnt` is shown as a volume in the web interface, e.g. `dietpi_userdata` or a mounted USB drive. By default, all users can see all volumes. You can restrict this in the admin settings of the web interface via access rules, which can hide a directory or make it read-only for all users, optionally including admins.
+
+    DietPi adds an access rule which hides `dietpi_userdata/nextexplorer`, as it contains the NextExplorer database and cache.
+
+    !!! warning "Check which volumes your users can see"
+        Directories inside `/mnt` which are not meant to be shared, like a [DietPi-Backup](../dietpi_tools/system_maintenance.md#dietpi-backup-backuprestore){:class="nospellcheck"} target at `/mnt/dietpi-backup`, are shown as volumes as well. Files are accessed as the `nextexplorer` user, so only files readable for this user can be opened. Still, it is advised to hide such directories via access rules, before you create accounts for other users.
+
+    To show another directory as volume root, change `VOLUME_ROOT` in the configuration file (see the **Configuration** tab). For a path outside of `/mnt`, write access needs to be granted to the service as well:
+
+    ```sh
+    systemctl edit nextexplorer
+    ```
+
+    Add the following lines, then save and exit the editor:
+
+    ```ini
+    [Service]
+    ReadWritePaths=/path/to/directory
+    ```
+
+    The access rule path for the NextExplorer data is relative to `VOLUME_ROOT`, so adjust it in the admin settings after changing `VOLUME_ROOT`, if needed.
+
+    The `nextexplorer` user is a member of the `dietpi` group, hence it can create and edit files in directories which are writable for this group, like the directories of other DietPi software in `/mnt/dietpi_userdata`.
+
+=== "Configuration"
+
+    The configuration is stored in the following environment file, which is readable for root only, as it may contain secrets:
+
+    ```
+    /mnt/dietpi_userdata/nextexplorer/nextexplorer.env
+    ```
+
+    It is pre-populated with the following options:
+
+    | Variable | Initial value | Description |
+    |---|---|---|
+    | `PORT` | `5173` | TCP port of the web interface |
+    | `VOLUME_ROOT` | `/mnt` | Each directory inside of it is shown as a volume |
+    | `TERMINAL_ENABLED` | *(commented: `false`)* | Web terminal, see the **Web terminal** tab |
+    | `OIDC_CLIENT_SECRET`, `ONLYOFFICE_SECRET`, `COLLABORA_SECRET` | *(commented)* | Secrets for single sign-on and online document editing |
+
+    Most other settings can be changed in the admin settings of the web interface. All available options are described in the official documentation: <https://cerede2000.github.io/NextExplorer/configuration/environment.html>
+
+    After editing the file, restart the service to apply changes:
+
+    ```sh
+    systemctl restart nextexplorer
+    ```
+
+    The file is preserved on reinstall.
+
+=== "Web terminal"
+
+    NextExplorer offers a terminal in the web interface for admin users. It is disabled by default. When enabled, it opens a shell on your DietPi system as the `nextexplorer` user, which has write access to all volumes.
+
+    To enable it, uncomment the following line in `/mnt/dietpi_userdata/nextexplorer/nextexplorer.env` and restart the service:
+
+    ```
+    TERMINAL_ENABLED=true
+    ```
+
+    ```sh
+    systemctl restart nextexplorer
+    ```
+
+=== "Trash and file versions"
+
+    Deleted files are moved to a trash, and earlier versions of edited files are kept. Both are stored in hidden `.nextexplorer` directories inside each volume, e.g. `/mnt/dietpi_userdata/.nextexplorer`. They can be managed in the web interface.
+
+    When NextExplorer is uninstalled, `dietpi-software` lists these directories and asks which of them to remove. Directories which are not selected are kept, including all files in their trash.
+
+=== "Directories"
+
+    - Install directory: `/opt/nextexplorer`
+    - Data directory: `/mnt/dietpi_userdata/nextexplorer`
+    - Configuration file: `/mnt/dietpi_userdata/nextexplorer/nextexplorer.env`
+    - Database: `/mnt/dietpi_userdata/nextexplorer/config/app.db`
+    - Cache (thumbnails, search index): `/mnt/dietpi_userdata/nextexplorer/cache`
+    - Trash and file versions: `.nextexplorer` directory inside each volume
+
+=== "Service control"
+
+    NextExplorer runs as systemd service `nextexplorer`. It can be controlled with the following commands:
+
+    ```sh
+    systemctl status nextexplorer
+    ```
+
+    ```sh
+    systemctl stop nextexplorer
+    ```
+
+    ```sh
+    systemctl start nextexplorer
+    ```
+
+    ```sh
+    systemctl restart nextexplorer
+    ```
+
+=== "View logs"
+
+    ```sh
+    journalctl -u nextexplorer
+    ```
+
+=== "Update"
+
+    You can update NextExplorer to the latest version by reinstalling it. Your configuration, database, user accounts and files are preserved:
+
+    ```sh
+    dietpi-software reinstall nextexplorer
+    ```
+
+***
+
+Official documentation: <https://cerede2000.github.io/NextExplorer/>  
+Source code: <https://github.com/cerede2000/NextExplorer>  
+License: [GPL-3.0](https://github.com/cerede2000/NextExplorer/blob/main/LICENSE)
 
 ## Rclone
 
