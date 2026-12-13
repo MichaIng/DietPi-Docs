@@ -451,27 +451,28 @@ Zigbee2MQTT allows to use Zigbee devices of many vendors without their proprieta
 
 === "Migrate a manual installation"
 
-    If you installed Zigbee2MQTT manually, following the [official guide](https://www.zigbee2mqtt.io/guide/installation/01_linux.html), the data in the `data` directory of the cloned repository can be migrated. The following example uses the default location `/opt/zigbee2mqtt`, which our installation replaces, hence it is moved away first:
+    If you installed Zigbee2MQTT manually, following the [official guide](https://www.zigbee2mqtt.io/guide/installation/01_linux.html), the data can be migrated to our installation:
 
-    ```sh
-    systemctl stop zigbee2mqtt
-    mv /opt/zigbee2mqtt /opt/zigbee2mqtt_bak
-    cp -a /opt/zigbee2mqtt_bak/data/. /mnt/dietpi_userdata/zigbee2mqtt
-    chown -R 0:0 /mnt/dietpi_userdata/zigbee2mqtt
-    dietpi-software install zigbee2mqtt
-    ```
+    - If the default location `/opt/zigbee2mqtt` with the `data` directory inside was used, `dietpi-software install zigbee2mqtt` migrates the data automatically to `/mnt/dietpi_userdata/zigbee2mqtt`. If a configuration exists there already, the old data is preserved at `/mnt/dietpi_userdata/zigbee2mqtt/opt_data_backup` instead.
+    - If a different data directory was used, e.g. via `ZIGBEE2MQTT_DATA` environment variable, copy its content before the installation:
+
+        ```sh
+        systemctl stop zigbee2mqtt
+        mkdir -p /mnt/dietpi_userdata/zigbee2mqtt
+        cp -a /path/to/data/. /mnt/dietpi_userdata/zigbee2mqtt
+        chown 0:0 /mnt/dietpi_userdata/zigbee2mqtt
+        dietpi-software install zigbee2mqtt
+        ```
+
+        `cp -a` applies the owner of the old data directory to `/mnt/dietpi_userdata/zigbee2mqtt`. If it is owned by another user, `dietpi-software` would ask how to proceed, or abort in non-interactive mode, hence the `chown`. The installation then applies the `zigbee2mqtt` user as owner to the directory and all its content.
+
+    The whole `/opt/zigbee2mqtt` directory is replaced by our installation, including any other files you might have stored there. Our systemd service replaces a `zigbee2mqtt.service` with the same name.
 
     Since the configuration exists already, no onboarding is done, and all settings, including MQTT broker and web interface port, are kept.
 
     - Paths in `configuration.yaml` which point into the old directory, e.g. for log files or certificates, need to be adjusted. Zigbee2MQTT has write access to `/mnt/dietpi_userdata/zigbee2mqtt` only.
     - Zigbee2MQTT does not migrate configuration and database to older versions. If you used the development branch, wait for the next release.
     - Updates via `git pull` or `update.sh` are replaced by `dietpi-software reinstall zigbee2mqtt`.
-
-    Once Zigbee2MQTT runs as expected, remove the old directory:
-
-    ```sh
-    rm -R /opt/zigbee2mqtt_bak
-    ```
 
 ***
 
