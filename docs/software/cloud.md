@@ -1135,6 +1135,8 @@ NextExplorer is a modern, self-hosted file explorer with a web interface. Like F
     - Username = `dietpi` (or the email address `dietpi@dietpi.local`)
     - Password = `<your global software password>`
 
+    ![NextExplorer web interface with photos view](../assets/images/dietpi-software-cloud-nextexplorer.webp "NextExplorer web interface"){: width="800" height="450" loading="lazy"}
+
     NextExplorer requires passwords with at least 6 characters. If your global software password is shorter, it is repeated until this length is reached, e.g. `dietpi` stays `dietpi`, but `test` becomes `testtest`.
 
     The admin account is created on the first install only. Changing the global software password later does not change it: change the password in the web interface instead, via **Account > Settings > Change Password** at the bottom of the sidebar.
