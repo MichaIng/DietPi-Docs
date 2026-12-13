@@ -24,7 +24,7 @@ The WiFi HotSpot package turns your device into a wireless hotspot/access point.
 
 ![DietPi WiFi hotspot WiFi](../assets/images/dietpi-software-advanced-networking-wifihotspot.png){: width="550" height="345" loading="lazy"}
 
-Since DietPi v10.10, the hotspot is set up and managed by [DietPi-Network](../dietpi_tools/system_configuration.md#dietpi-network){:class="nospellcheck"}. Installing the WiFi HotSpot via `dietpi-software` turns your WiFi interface into a hotspot, with `hostapd` as access point, the lightweight BusyBox `udhcpd` as DHCP server, and firewall rules to forward the traffic of hotspot clients to your other networks.
+Since DietPi v10.10, the hotspot is set up and managed by [`dietpi-network`](../dietpi_tools/system_configuration.md#dietpi-network). Installing the WiFi HotSpot via `dietpi-software` turns your WiFi interface into a hotspot, with `hostapd` as access point, the lightweight BusyBox `udhcpd` as DHCP server, and firewall rules to forward the traffic of hotspot clients to your other networks.
 
 === "Requirements"
 
@@ -51,7 +51,7 @@ Since DietPi v10.10, the hotspot is set up and managed by [DietPi-Network](../di
 
     When the WiFi HotSpot is installed via `dietpi-software` in an interactive console, you are asked for SSID and key, with the above as defaults. For automated installs, they can be set via `SOFTWARE_WIFI_HOTSPOT_SSID` and `SOFTWARE_WIFI_HOTSPOT_KEY` in `/boot/dietpi.txt`.
 
-    These settings are used for the initial setup only. Once applied, the key is removed from `/boot/dietpi.txt`, as it is stored in `/etc/hostapd/hostapd.conf`, which is accessible by root only. Use DietPi-Network to change the settings later.
+    These settings are used for the initial setup only. Once applied, the key is removed from `/boot/dietpi.txt`, as it is stored in `/etc/hostapd/hostapd.conf`, which is accessible by root only. Use `dietpi-network` to change the settings later.
 
 === "Change hotspot settings"
 
@@ -84,7 +84,7 @@ Since DietPi v10.10, the hotspot is set up and managed by [DietPi-Network](../di
     - Subnet mask: 255.255.255.0 (`/24`)
     - DHCP range: 192.168.**42.2** .. 192.168.**42.254**
 
-    To change the subnet, change the static IP address of the WiFi interface in DietPi-Network, or via command line, e.g.:
+    To change the subnet, change the static IP address of the WiFi interface in `dietpi-network`, or via command line, e.g.:
 
     ```sh
     dietpi-network apply wlan0 --ip 192.168.43.1/24
@@ -97,7 +97,7 @@ Since DietPi v10.10, the hotspot is set up and managed by [DietPi-Network](../di
 
 === "DHCP server settings"
 
-    The DHCP server settings are stored in `/etc/udhcpd.conf`. Interface, address range, subnet and router address are updated by DietPi-Network when applying hotspot settings. All other changes are preserved. All available options are described in the man page: <https://manpages.debian.org/udhcpd.conf>
+    The DHCP server settings are stored in `/etc/udhcpd.conf`. Interface, address range, subnet and router address are updated by `dietpi-network` when applying hotspot settings. All other changes are preserved. All available options are described in the man page: <https://manpages.debian.org/udhcpd.conf>
 
     After editing the file, restart the DHCP server to apply the changes:
 
@@ -122,7 +122,7 @@ Since DietPi v10.10, the hotspot is set up and managed by [DietPi-Network](../di
 
     The traffic of hotspot clients is forwarded to all other networks of your device, e.g. Ethernet, a second WiFi interface or a VPN, with network address translation (NAT). The needed `iptables` rules are stored in `/etc/iptables.ipv4.nat` and `/etc/iptables.ipv6.nat`, and applied when the WiFi interface is brought up.
 
-    These files are regenerated whenever hotspot settings are applied via DietPi-Network, hence manual changes are lost then. Add own firewall rules in a separate place instead.
+    These files are regenerated whenever hotspot settings are applied via `dietpi-network`, hence manual changes are lost then. Add own firewall rules in a separate place instead.
 
 === "Diagnosis"
 
@@ -177,7 +177,7 @@ Since DietPi v10.10, the hotspot is set up and managed by [DietPi-Network](../di
 
 === "Update from older DietPi versions"
 
-    Before DietPi v10.10, the WiFi HotSpot used the ISC DHCP Server, which has been removed from Debian Forky. Existing hotspots are migrated to `udhcpd` the next time hotspot settings are applied via DietPi-Network. To do this right away, run:
+    Before DietPi v10.10, the WiFi HotSpot used the ISC DHCP Server, which has been removed from Debian Forky. Existing hotspots are migrated to `udhcpd` the next time hotspot settings are applied via `dietpi-network`. To do this right away, run:
 
     ```sh
     dietpi-network apply wlan0
