@@ -220,15 +220,29 @@ Network file system server.
 
 === "Default configuration / limit access"
 
-    By default the DietPi NFS installation exports the directory `/mnt/dietpi_userdata` for everyone. This is configured in `/etc/exports.d/dietpi.exports`. You can edit this file to restrict the access.
+    By default the DietPi NFS installation exports the directory `/mnt/dietpi_userdata` for everyone. This is configured in `/etc/exports.d/dietpi.exports`:
+
+    ```
+    /mnt/dietpi_userdata *(rw,async,all_squash,anonuid=999,anongid=1000,crossmnt,no_subtree_check)
+    ```
+
+    The `anonuid` and `anongid` values are the UID of the `nfs` user and the GID of the `dietpi` group on your system, which may differ from the example above. You can edit this file to restrict the access.
 
     E.g. access to the NFS share can be limited to the IP address range of 192.168.0.1-255, by editing `/etc/exports.d/dietpi.exports` as follows:
 
     ```
-    /mnt/dietpi_userdata 192.168.0.*(rw,async,no_root_squash,crossmnt,no_subtree_check)
+    /mnt/dietpi_userdata 192.168.0.*(rw,async,all_squash,anonuid=999,anongid=1000,crossmnt,no_subtree_check)
     ```
 
     Apply the new configuration via `systemctl restart nfs-server` or `exportfs -ra`.
+
+=== "User mapping"
+
+    Since DietPi v10.10, all users of all NFS clients, including `root`, are mapped to the `nfs` user with the `dietpi` primary group on the server, via the `all_squash` option. This is similar to how Samba maps clients to the `samba` user. Files created via NFS are hence owned by `nfs:dietpi`, so that they can be accessed by other software which is member of the `dietpi` group, like media servers.
+
+    To map client users to local users with the same UID instead, remove the `all_squash,anonuid=...,anongid=...` options from `/etc/exports.d/dietpi.exports`, and apply it via `exportfs -ra`. Client `root` users are then mapped to the `nobody` user, unless you add the `no_root_squash` option, which grants them full root access to the exported directory.
+
+    The DietPi update to v10.10 applies the new user mapping to existing installs, if the default export in `/etc/exports.d/dietpi.exports` has not been changed. Otherwise your export is kept as it is.
 
 === "NFS v3 disable/enable"
 
@@ -283,7 +297,7 @@ Network file system server.
     On the **NFS Server** side, the `/etc/exports` resp. files in the `/etc/exports.d/` directory need to contain the `insecure` option, e.g. for the default DietPi NFS Server configuration:
 
     ```
-    /mnt/dietpi_userdata 192.168.0.*(rw,async,insecure,no_root_squash,crossmnt,no_subtree_check)
+    /mnt/dietpi_userdata *(rw,async,insecure,all_squash,anonuid=999,anongid=1000,crossmnt,no_subtree_check)
     ```
 
     <h3>NFS Client configuration</h3>

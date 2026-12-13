@@ -253,6 +253,7 @@ GeoNames
 GiB
 GiBs
 GiBi
+GID
 Gilles
 Gitea
 github
@@ -813,6 +814,7 @@ udev
 UDP
 UEFI
 UI
+UID
 ULA
 umask
 unauthorise
