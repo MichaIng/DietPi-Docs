@@ -1332,8 +1332,8 @@ SolidPing is a self-hosted uptime monitoring tool. It runs HTTP, TCP, DNS, ICMP,
 Official website: <https://www.solidping.io/>  
 Official documentation: <https://docs.solidping.io/>  
 Official demo: <https://solidping.io/d/login?demo=true>  
-Source code: <https://github.com/fclairamb/solidping>  
-License: [AGPLv3](https://github.com/fclairamb/solidping/blob/main/LICENSE)
+Source code: <https://github.com/solidping/solidping>  
+License: [AGPLv3](https://github.com/solidping/solidping/blob/main/LICENSE)
 
 [Return to the **Optimised Software list**](../software.md)
 
