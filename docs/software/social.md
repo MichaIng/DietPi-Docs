@@ -143,6 +143,12 @@ It allows you to create your own website.
 
     The database and config file `/var/www/wordpress/wp-config.php` are set up by `dietpi-software`, using a random database password. The first time you connect, you hence only need to enter the site title and the details of your admin account.
 
+    !!! info "The config file is read-only for WordPress"
+
+        Since DietPi v10.10, `wp-config.php` is owned by `root` with group `www-data` and mode `0640`, as it contains the database password and the secret keys for login cookies. WordPress can read it, but not change it. The DietPi update applies this to existing instances as well.
+
+        Some plugins, e.g. for caching or security, try to add settings to `wp-config.php` when they are activated. They then fail or show the lines to add manually. Add these lines as root, e.g. via `sudo nano /var/www/wordpress/wp-config.php`, above the `ABSPATH` definition at the end of the file.
+
 ***
 
 Official website: <https://wordpress.org/>
