@@ -141,20 +141,7 @@ It allows you to create your own website.
 
 === "First run setup"
 
-    The first time you connect, enter the following MySQL database details:
-
-    - Database name = `wordpress`
-    - Username = `wordpress`
-    - Password = your global application password
-    - Database Host = `localhost`
-    - Table Prefix = `wp_`
-
-    !!! info "Actively fill all fields!"
-        You need to fill out every dialog field although it seems like they are already set.
-
-        ![WordPress database initialisation dialog](../assets/images/dietpi-software-social-wordpress-initialdialog.jpg "WordPress database initialisation dialog"){: width="350" height="274" loading="lazy"}
-
-        **Remark**: In the example screenshot the global application password is `dietpi`.
+    The database and config file `/var/www/wordpress/wp-config.php` are set up by `dietpi-software`, using a random database password. The first time you connect, you hence only need to enter the site title and the details of your admin account.
 
 ***
 
@@ -225,13 +212,14 @@ Baïkal is a lightweight CalDAV + CardDAV server.
     - URL = `http://<your.IP>/baikal/html`
     - Enter a new admin password for your account, then click the next/save button.
 
-    Enter MySQL Details:
+    The MySQL details on the next page are pre-filled by `dietpi-software`, using a random database password:
 
-    - Use MySQL = Yes
-    - MySQL host = `127.0.0.1`
+    - Database backend = `mysql`
+    - MySQL host = `localhost`
     - MySQL database name = `baikal`
     - MySQL username = `baikal`
-    - MySQL password = your global software password (default: `dietpi`)
+
+    If `sqlite` is selected as database backend, select `mysql` instead, then click the save button.
 
     [//]: # (Include Avahi Daemon <hostname>.local access textblock)
     --8<---------- "snippet-includes/AvahiDaemon-WebInterface-access_infoblock.md"
@@ -395,7 +383,14 @@ This collaboration and documentation platform was originally developed for and i
     1. Database username: `mediawiki`
     1. Database password: `<your global password>` (default: `dietpi`)
 
-    The next steps allow you to create an admin user to use for subsequent logins and setup wiki details. As last setup step you need to download the generated `LocalSettings.php` and upload it or copy and paste the content to `/var/www/wiki/LocalSettings.php`. When done, you can access your wikis main page, login with the previously created admin user and start creating content.
+    The next steps allow you to create an admin user to use for subsequent logins and setup wiki details. As last setup step you need to download the generated `LocalSettings.php` and upload it or copy and paste the content to `/var/www/wiki/LocalSettings.php`. Since it contains the database password and secret keys, make it accessible by the webserver user only:
+
+    ```sh
+    sudo chown www-data:www-data /var/www/wiki/LocalSettings.php
+    sudo chmod 0600 /var/www/wiki/LocalSettings.php
+    ```
+
+    When done, you can access your wikis main page, login with the previously created admin user and start creating content.
 
 ***
 

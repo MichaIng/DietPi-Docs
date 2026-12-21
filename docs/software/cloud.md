@@ -453,15 +453,10 @@ See also the [**Git**](programming.md#git) client which is available in `dietpi-
 
     Has to be done once, when connected to the web interface:
 
-    - Change the following values only:
-        - Database Type: `MySQL`
-        - Host: `/run/mysqld/mysqld.sock`
+    - The database type, host, user and name, as well as the repository root path, run user and log path are pre-filled by `dietpi-software`. Change the following values only:
         - Password: `<your global password>` (default: `dietpi`)
-        - Repository Root Path: `/mnt/dietpi_userdata/gogs-repo`
-        - Run User: `gogs`
         - Domain: `<your.domain/IP>`
         - Application URL: `http://<your.domain/IP>:3000/`
-        - Log Path: `/var/log/gogs`
     - Scroll to the bottom of page and select "Install Gogs".
     - Depending on whether the application URL above was entered correctly/is accessible by the connected browser, you may need to reconnect to the web page using the IP address, e.g.: `http://<your.IP>:3000`
     - Once the page has reloaded, you will need to click `Register` to create the admin account.
