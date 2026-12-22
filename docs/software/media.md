@@ -40,6 +40,7 @@ description: Description of DietPi software options related to media systems lik
 - [**Snapcast Server - Multi room audio server**](#snapcast-server)
 - [**Snapcast Client - Multi room audio client**](#snapcast-client)
 - [**Navidrome - Web interface media streaming server**](#navidrome)
+- [**Tvheadend - TV streaming server and video recorder**](#tvheadend)
 - [**Kavita - Your digital library in one place (manga, comics, and books)**](#kavita)
 
 [//]: # (Include software expandable infoblock)
@@ -1962,6 +1963,97 @@ It is compatible with the [Subsonic media player](https://www.subsonic.org/pages
 Website: <https://www.navidrome.org/>  
 Source code: <https://github.com/navidrome/navidrome>  
 License: [GPLv3](https://github.com/navidrome/navidrome/blob/master/LICENSE)
+
+## Tvheadend
+
+Tvheadend is a TV streaming server and digital video recorder for Linux, which supports ATSC, DVB-C/C2, DVB-S/S2, DVB-T/T2, IPTV, SAT>IP and Unix pipe input sources.
+
+!!! info "Not available on ARMv6 and RISC-V"
+
+    Tvheadend cannot be installed on ARMv6 systems (Raspberry Pi 1 and Zero 1) and RISC-V systems, since no packages are provided for these architectures.
+
+![Tvheadend web interface screenshot](../assets/images/dietpi-software-media-tvheadend.webp "Tvheadend web interface UI"){: width="956" height="538" loading="lazy"}
+
+=== "Web interface"
+
+    The web interface uses port **9981**:
+
+    - URL: `http://<your.IP>:9981`
+    - Username: `dietpi`
+    - Password: `<your global software password>` (default: `dietpi`)
+
+    [//]: # (Include Avahi Daemon <hostname>.local access textblock)
+    --8<---------- "snippet-includes/AvahiDaemon-WebInterface-access_infoblock.md"
+
+    On first login, a setup wizard guides you through the initial configuration, like TV tuners and the channel scan.
+
+    The HTSP streaming protocol, used by downstream clients like Kodi, uses port **9982**.
+
+=== "Setup details"
+
+    The config and data directory is located at:
+
+    ```
+    /mnt/dietpi_userdata/tvheadend
+    ```
+
+    It is linked to `/var/lib/tvheadend`, the home directory of the `hts` user, which Tvheadend runs as, with the `video` group to access TV tuners.
+
+    The default recordings directory is located at:
+
+    ```
+    /mnt/dietpi_userdata/tvheadend/recordings
+    ```
+
+=== "Clients/Players"
+
+    Tvheadend provides a backend for streaming and recording, which can be used by front-end media players, e.g. VLC via M3U playlists, or Kodi via a dedicated add-on:
+
+    - <https://www.videolan.org/vlc/>
+    - <https://kodi.wiki/view/Add-on:Tvheadend_HTSP_Client>
+
+=== "Service control"
+
+    Since Tvheadend runs as systemd service, it can be controlled with the following commands:
+
+    ```sh
+    systemctl status tvheadend
+    ```
+
+    ```sh
+    systemctl start tvheadend
+    ```
+
+    ```sh
+    systemctl stop tvheadend
+    ```
+
+    ```sh
+    systemctl restart tvheadend
+    ```
+
+=== "View logs"
+
+    Since Tvheadend runs as systemd service, its logs can be viewed via:
+
+    ```sh
+    journalctl -u tvheadend
+    ```
+
+=== "Update"
+
+    Tvheadend is installed via APT from its official package repository, hence it is updated along with all other APT packages:
+
+    ```sh
+    apt update
+    apt upgrade
+    ```
+
+***
+
+Website: <https://tvheadend.org/>  
+Source code: <https://github.com/tvheadend/tvheadend>  
+License: [GPLv3](https://github.com/tvheadend/tvheadend/blob/master/LICENSE.md)
 
 ## Kavita
 
