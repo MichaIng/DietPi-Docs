@@ -90,6 +90,7 @@ Bticino
 Btrfs
 BubbleUPnP
 BugReport
+BusyBox
 CactiChameleon
 CalDAV
 CardDAV
@@ -339,6 +340,7 @@ iptables
 IPv
 IPVanish
 ISA
+ISC
 IWAD
 IWADs
 iZotope
