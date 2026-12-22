@@ -213,6 +213,8 @@ MQTT provides a lightweight method of carrying out messaging using a publish/sub
     - Username: `mosquitto`
     - Password: `<your global password>` (default: `dietpi`)
 
+    When [Zigbee2MQTT](home_automation.md#zigbee2mqtt) is installed, it is configured to use Mosquitto automatically, with the dedicated user `zigbee2mqtt` and a random password.
+
 === "Server configuration"
 
     - Config directory: `/etc/mosquitto`
@@ -230,6 +232,9 @@ MQTT provides a lightweight method of carrying out messaging using a publish/sub
     ```sh
     mosquitto_passwd /etc/mosquitto/passwd <new_user_name>
     ```
+
+    !!! note "Password file owner"
+        The password file is owned by the `mosquitto` user and group, with mode `0600`, as the broker reads it as this user. When running `mosquitto_passwd` as root, it warns that owner and group are not `root`. These warnings can be ignored. Do not change the owner, else the broker cannot read the file anymore.
 
     After changes have been done, you need to restart the service:
 

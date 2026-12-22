@@ -45,6 +45,7 @@ Atheros
 audiobook
 audiobooks
 Audiophonics
+Auth
 Autobooting
 autologin
 automount
@@ -523,6 +524,7 @@ Ollama
 oldoldstable
 OLED
 Oldschool
+onboarding
 ondemand
 Ondrej
 OneLogin
@@ -942,6 +944,7 @@ Zeroconf
 ZeroPi
 ZeroTier
 ZFS
+Zigbee
 zlib
 ZMusic
 zr
