@@ -108,6 +108,7 @@ Certbot
 cgroup
 changelog
 ChatGPT
+chroot
 ClickHouse
 CIDR
 CIFS
@@ -146,6 +147,7 @@ customisable
 customizable
 CVE
 CVEs
+Cyberduck
 DAC
 daemonless
 DALL
@@ -230,6 +232,7 @@ FHS
 filebrowser
 filesystem
 filesystems
+FileZilla
 FirstBoot
 fka
 FlightAware
@@ -429,6 +432,7 @@ LXC
 LXDE
 LXQt
 Lyrion
+macFUSE
 macOS
 mangas
 marcobrianza
