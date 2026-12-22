@@ -376,7 +376,7 @@ Dropbear does not have an SFTP server built in. Since OpenSSH 9.0, also `scp` us
     Unmount it again with:
 
     ```sh
-    fusermount3 -u ~/dietpi
+    umount ~/dietpi
     ```
 
     For a permanent mount, set up an SSH key for `root` on the client, and connect once as `root` with `ssh` to accept the host key. Then add an entry to `/etc/fstab`, which mounts the share on first access:
