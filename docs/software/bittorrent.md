@@ -323,17 +323,10 @@ Also installs:
     [//]: # (Include Avahi Daemon <hostname>.local access textblock)
     --8<---------- "snippet-includes/AvahiDaemon-WebInterface-access_infoblock.md"
 
-    The login credentials can be changed, depending on the webserver choice, with the following commands:
+    The login credentials are stored in `/etc/rutorrent/htpasswd`, with the password as yescrypt hash. They can be changed with the following command, replacing `username` with the desired login name, which prompts for the new password:
 
     ```sh
-    # With Lighttpd (default):
-    echo "username:rtorrent:$(echo -n 'username:rtorrent:password' | md5sum | mawk '{print $1}')" > /etc/.rutorrent-htaccess
-
-    # With Apache:
-    htpasswd -c /etc/.rutorrent-htaccess
-
-    # With Nginx:
-    echo "username:$(openssl passwd -apr1 'password')" > /etc/.rutorrent-htaccess
+    read -rsp 'Password: ' pw; echo "username:$(G_YESCRYPT <<< "$pw")" > /etc/rutorrent/htpasswd; unset -v pw
     ```
 
 === "Configuration"
@@ -368,7 +361,9 @@ Also installs:
 
 === "Access rTorrent RPC"
 
-    rTorrent by default listens on the UNIX domain socket at `/mnt/dietpi_userdata/downloads/.session/rpc.socket`. The webserver is configured to proxy `http://<your.IP>/RPC2` calls to the UNIX socket, but HTTP authentication is enforced for that URL.
+    rTorrent by default listens on the UNIX domain socket at `/run/rtorrent/rpc.socket`. Only members of the `rtorrent` group have access to it, which includes the webserver user `www-data`. The webserver is configured to proxy `http://<your.IP>/RPC2` calls to the UNIX socket, with HTTP authentication enforced for that URL, using the same login credentials as the web interface.
+
+    To connect e.g. Sonarr or Radarr, add rTorrent as download client with host `<your.IP>`, port `80`, URL path `RPC2`, and the web interface login credentials.
 
 === "Service control"
 

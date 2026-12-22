@@ -143,29 +143,115 @@ Node-RED is a visual tool for wiring together hardware devices, APIs and online 
 
     The web interface is accessible via port **1880**:
 
-    - URL = `http://<your.IP>:1880`
+    - URL = `https://<your.IP>:1880`
+    - Username = `admin`
+    - Password = `<your global software password>`
+
+    Node-RED uses a self-signed certificate, hence your browser shows a warning on first access, which you need to accept. See the **HTTPS** tab for details.
+
+    !!! info "Instances installed before DietPi v10.10"
+        HTTPS and the password protection are set up on fresh installs since DietPi v10.10. Instances installed before are accessed via `http://<your.IP>:1880`. For those without password protection, the DietPi update offers to set it up with the same credentials.
 
     [//]: # (Include Avahi Daemon <hostname>.local access textblock)
     --8<---------- "snippet-includes/AvahiDaemon-WebInterface-access_infoblock.md"
+
+=== "Change the password"
+
+    The password is stored as hash in `/mnt/dietpi_userdata/node-red/settings.js`, in the `adminAuth` block at the top of the file. Changing the global software password does not change it. To set a new password:
+
+    1. Generate a hash of the new password. The command asks for the password:
+
+        ```sh
+        node-red-admin hash-pw
+        ```
+
+    2. Replace the value of `password` in the `adminAuth` block with the shown hash, e.g. via:
+
+        ```sh
+        nano /mnt/dietpi_userdata/node-red/settings.js
+        ```
+
+    3. Restart Node-RED:
+
+        ```sh
+        systemctl restart node-red
+        ```
+
+    The `adminAuth` block also allows to add further users, e.g. with read-only permissions: <https://nodered.org/docs/user-guide/runtime/securing-node-red#editor--admin-api-security>
+
+=== "HTTPS"
+
+    On fresh installs, HTTPS is enabled with a self-signed certificate on port 1880. Plain HTTP is not served then, which applies to the programming IDE, dashboards and HTTP In endpoints alike.
+
+    - **Use a trusted certificate:** Replace `cert.pem` and `privkey.pem` in `/mnt/dietpi_userdata/node-red` and restart Node-RED. The files must be readable by the `nodered` user.
+    - **Switch back to plain HTTP:** Remove the `https` block at the top of `/mnt/dietpi_userdata/node-red/settings.js` and restart Node-RED. This is e.g. needed if devices call HTTP In endpoints and do not support HTTPS with a self-signed certificate, or when Node-RED is accessed via a reverse proxy.
+
+    ```sh
+    systemctl restart node-red
+    ```
+
+=== "Command line"
+
+    The `node-red-admin` command allows to manage Node-RED from the console, e.g. to install nodes. It is set up to run as the `nodered` user, and to trust the self-signed certificate. Since the admin API is password protected, log in first, with the same credentials as for the programming IDE:
+
+    ```sh
+    node-red-admin login
+    ```
+
+    Then e.g. list the installed nodes:
+
+    ```sh
+    node-red-admin list
+    ```
 
 === "Access to the dashboard"
 
-    To install the Node-RED dashboard, the user interface of Node-RED, use settings "Manage palette" from programming IDE or run the following command from console:
+    To install the Node-RED dashboard, a user interface for your flows, use "Manage palette" in the menu of the programming IDE, and install the `@flowfuse/node-red-dashboard` node. Alternatively, run the following commands from console:
 
     ```sh
-    node-red-admin install node-red-dashboard
+    node-red-admin login
+    node-red-admin install @flowfuse/node-red-dashboard
     ```
 
-    Use the following URL to connect to the dashboard from your browser:  
-    `https://<your.IP>:1880/ui/`
+    Once you deployed a flow with dashboard nodes, use the following URL to connect to the dashboard from your browser:  
+    `https://<your.IP>:1880/dashboard`
+
+    The dashboard is not covered by the password protection of the programming IDE. See the Node-RED documentation on how to protect it: <https://nodered.org/docs/user-guide/runtime/securing-node-red#http-node-security>
 
     [//]: # (Include Avahi Daemon <hostname>.local access textblock)
     --8<---------- "snippet-includes/AvahiDaemon-WebInterface-access_infoblock.md"
+
+=== "Permissions"
+
+    Node-RED runs as the `nodered` user, which is a member of the `dialout`, `gpio`, `i2c` and `spi` groups, to access serial devices, GPIO pins and I2C/SPI-attached sensors.
+
+    On fresh installs since DietPi v10.10, the `nodered` user is not allowed to run commands via `sudo` anymore, aligned with Node-RED and Raspberry Pi OS. If your flows need to run specific commands as root, allow them via a `/etc/sudoers.d/nodered` file, e.g. to reboot and power off the system:
+
+    ```sh
+    echo 'nodered ALL=NOPASSWD: /usr/sbin/reboot, /usr/sbin/poweroff' > /etc/sudoers.d/nodered
+    chmod 0440 /etc/sudoers.d/nodered
+    ```
+
+    On instances installed before, the `nodered` user may run any command via `sudo`. If you do not need this, remove `/etc/sudoers.d/nodered`.
+
+    Additionally, the systemd service prevents Node-RED from writing to `/usr`, `/boot` and `/etc`, including via `sudo`. This applies to fresh installs and reinstalls since DietPi v10.10. If a flow needs to write there, allow the specific path via:
+
+    ```sh
+    systemctl edit node-red
+    ```
+
+    ```ini
+    [Service]
+    ReadWritePaths=/path/to/file
+    ```
 
 === "Data and config directory"
 
     Node-RED, all configs and data is stored in the following location:  
     `/mnt/dietpi_userdata/node-red`
+
+    - Settings file: `/mnt/dietpi_userdata/node-red/settings.js`
+    - HTTPS certificate and key: `/mnt/dietpi_userdata/node-red/cert.pem` and `privkey.pem`
 
 === "View logs"
 
@@ -213,6 +299,8 @@ MQTT provides a lightweight method of carrying out messaging using a publish/sub
     - Username: `mosquitto`
     - Password: `<your global password>` (default: `dietpi`)
 
+    When [Zigbee2MQTT](home_automation.md#zigbee2mqtt) is installed, it is configured to use Mosquitto automatically, with the dedicated user `zigbee2mqtt` and a random password.
+
 === "Server configuration"
 
     - Config directory: `/etc/mosquitto`
@@ -230,6 +318,9 @@ MQTT provides a lightweight method of carrying out messaging using a publish/sub
     ```sh
     mosquitto_passwd /etc/mosquitto/passwd <new_user_name>
     ```
+
+    !!! note "Password file owner"
+        The password file is owned by the `mosquitto` user and group, with mode `0600`, as the broker reads it as this user. When running `mosquitto_passwd` as root, it warns that owner and group are not `root`. These warnings can be ignored. Do not change the owner, else the broker cannot read the file anymore.
 
     After changes have been done, you need to restart the service:
 

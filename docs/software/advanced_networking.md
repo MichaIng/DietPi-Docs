@@ -24,73 +24,85 @@ The WiFi HotSpot package turns your device into a wireless hotspot/access point.
 
 ![DietPi WiFi hotspot WiFi](../assets/images/dietpi-software-advanced-networking-wifihotspot.png){: width="550" height="345" loading="lazy"}
 
+Since DietPi v10.10, the hotspot is set up and managed by [`dietpi-network`](../dietpi_tools/system_configuration.md#dietpi-network). Installing the WiFi HotSpot via `dietpi-software` turns your WiFi interface into a hotspot, with `hostapd` as access point, the lightweight BusyBox `udhcpd` as DHCP server, and firewall rules to forward the traffic of hotspot clients to your other networks.
+
 === "Requirements"
 
     The requirements are:
 
-    - 1x Ethernet connection (LAN)
-    - 1x Supported USB WiFi adapter or onboard WiFi. This may vary depending on device and available WiFi drivers/modules. However, common adapters (e.g.: Atheros) should be fine.
+    - 1x network connection with Internet access, usually Ethernet (LAN)
+    - 1x supported USB WiFi adapter or onboard WiFi, which supports the access point (AP) mode. This depends on the WiFi chip and its driver.
+
+    To check whether your WiFi adapter supports the AP mode, install the `iw` package and look for `AP` in the list of supported interface modes:
+
+    ```sh
+    apt install iw
+    iw list | grep -A10 'Supported interface modes'
+    ```
+
+    If `hostapd` fails to start with the error `nl80211: Could not configure driver mode`, the driver does not support the AP mode. This is e.g. the case for `RTL8188EUS` adapters with the `rtl8xxxu` driver of current Linux kernels.
 
 === "Initial connection credentials"
 
-    Use the following credentials to initially connect devices to your hotspot.
+    Use the following credentials to initially connect devices to your hotspot:
 
     - SSID = `DietPi-HotSpot`
     - Access Key = `dietpihotspot`
 
-=== "Change hotspot settings"
+    When the WiFi HotSpot is installed via `dietpi-software` in an interactive console, you are asked for SSID and key, with the above as defaults. For automated installs, they can be set via `SOFTWARE_WIFI_HOTSPOT_SSID` and `SOFTWARE_WIFI_HOTSPOT_KEY` in `/boot/dietpi.txt`.
 
-    Some hotspot settings can be changed to adopt to various circumstances. The main settings of the WiFi hotspot reside in the DHCP configuration file `/etc/dhcp/dhcpd.conf` and can be edited. The DHCP server configuration options are manifold and can be checked out e.g. via the [man pages of `isc-dhcp-server`](https://manpages.debian.org/testing/isc-dhcp-server/dhcpd.conf.5.en.html).  
-    Below there are some basic settings described.
+    These settings are used for the initial setup only. Once applied, the key is removed from `/boot/dietpi.txt`, as it is stored in `/etc/hostapd/hostapd.conf`, which is accessible by root only. Use `dietpi-network` to change the settings later.
+
+=== "Change hotspot settings"
 
     <h3>Change WiFi settings (SSID/Key/Channel)</h3>
 
-    Once installed, you can change the WiFi HotSpot settings (SSID/Key/Channel) at any time:
+    Once installed, you can change the WiFi HotSpot settings at any time:
 
-    1. Run `dietpi-config`
-    2. Navigate to *Networking Options: Adapters*, then select *WiFi*
-    3. Whilst in this menu, it is highly recommended you set the Country Code to your country. Depending on your country regulations, this could allow for channels 12/13 and increased power output (range) for the hotspot
+    1. Run `dietpi-network`
+    2. Select the WiFi interface of your hotspot, e.g. `wlan0`
+    3. Change **SSID**, **Key** (8 to 63 characters), **Frequency** (2.4 or 5 GHz), **Channel** and the WiFi standards **802.11n/ac/ax** (WiFi 4/5/6). With **State**, you can turn the hotspot on or off.
+    4. Select **Apply** to apply the changes.
+
+    It is highly recommended to set the WiFi country code to your country, via **Country** in the same menu. Depending on your country regulations, this could allow for further channels and increased power output (range) for the hotspot.
+
+    The same can be done on the command line, e.g.:
+
+    ```sh
+    dietpi-network apply wlan0 --ssid 'My-HotSpot' --key 'my-secret-key' --channel 6
+    ```
 
     <h3>Change hotspot subnet address</h3>
 
-    The WiFi hotspot offer the WiFi clients IP settings within a certain IP subnet (see lower part of graphics):
+    The WiFi hotspot offers the WiFi clients IP settings within a certain IP subnet (see lower part of graphics):
 
     ![DietPi WiFi hotspot structure](../assets/images/dietpi-software-advanced-networking-wifihotspot-address-setting.png){: width="550" height="345" loading="lazy"}
 
     The default values for these subnet settings are:
 
     - IP address of WiFi hotspot: 192.168.**42.1**
-    - Subnet mask: 255.255.255.0
-    - DHCP range: 192.168.**42.10** .. 192.168.**42.250**
+    - Subnet mask: 255.255.255.0 (`/24`)
+    - DHCP range: 192.168.**42.2** .. 192.168.**42.254**
 
-    If these settings shall be changed, the following files need to be adjusted:
+    To change the subnet, change the static IP address of the WiFi interface in `dietpi-network`, or via command line, e.g.:
 
-    - `/etc/dhcp/dhcpd.conf`
-    - `/etc/network/interfaces`
-    - `/etc/iptables.ipv4.nat`
-
-    These changes should be followed by a reboot to activate the settings (this is an easy way compared to restart the relevant services by hand).
-
-    For example, the default contents of the WiFi setting area within the file `/etc/network/interfaces` is:
-
-    ```
-    # WiFi
-    allow-hotplug wlan0
-    iface wlan0 inet static
-    address 192.168.42.1
-    netmask 255.255.255.0
-    #gateway 192.168.0.1
-    #dns-nameservers 9.9.9.9 149.112.112.112
-    wireless-power off
-    ```
-
-    As can be seen, the address 192.168.42.1 would need to be changed.
-
-    These setting changes can be done by hand or via a shell line using this command  
-    (exemplary changing IP addresses from 192.168.**42.x** to 192.168.**43.x**): 
-    
     ```sh
-    sed -i 's/192\.168\.42\./192.168.43./g' /etc/dhcp/dhcpd.conf /etc/network/interfaces /etc/iptables.ipv4.nat
+    dietpi-network apply wlan0 --ip 192.168.43.1/24
+    ```
+
+    The DHCP address range, the router address announced to clients, and the firewall rules are adjusted automatically. The DHCP range covers the larger part of the subnet below or above the hotspot IP address, up to 254 addresses.
+
+    !!! warning "Tor HotSpot"
+        If you use the [Tor HotSpot](#tor-hotspot), adjust the IP address `192.168.42.1` in `/etc/tor/torrc` as well, and restart Tor via `systemctl restart tor`.
+
+=== "DHCP server settings"
+
+    The DHCP server settings are stored in `/etc/udhcpd.conf`. Interface, address range, subnet and router address are updated by `dietpi-network` when applying hotspot settings. All other changes are preserved. All available options are described in the man page: <https://manpages.debian.org/udhcpd.conf>
+
+    After editing the file, restart the DHCP server to apply the changes:
+
+    ```sh
+    systemctl restart udhcpd
     ```
 
     <h3>Change DHCP lease time settings</h3>
@@ -98,98 +110,80 @@ The WiFi HotSpot package turns your device into a wireless hotspot/access point.
     The DHCP lease time denotes the time how long an IP address is bound to a DHCP client: DHCP-assigned IP addresses are typically not permanent and expire after a certain time. This time is called *DHCP lease time*.  
     This lease time can be set, so that an IP address is not dedicated to a device forever and is available for other devices too, when needed.
 
-    The lease time is set via the entry `default-lease-time` within the configuration file `/etc/dhcp/dhcpd.conf`.
-
-    There are many further setting options around the lease behaviour, for details e.g. see [man pages of `isc-dhcp-server`](https://manpages.debian.org/testing/isc-dhcp-server/dhcpd.conf.5.en.html).
-
-    The default-lease-time time of the `isc-dhcp-server` is 43200 seconds (12 hrs). Depending of the usage situation of the WiFi hotspot, a different setting might fit better.  
+    The lease time is set in seconds via the entry `opt lease` in `/etc/udhcpd.conf`. The default is 43200 seconds (12 hours). Depending on the usage situation of the WiFi hotspot, a different setting might fit better.  
     Typical good practice values are:
 
     - Internet cafe: 1 hour resp. 3600 seconds
     - Guest networks in an office: 8 hours resp. 28800 seconds
-    - Wireless devices at trusted networks / at home: 24 hours .. 1 week resp. 86.400 .. 604.800 seconds
-    - (Cable connected devices / LAN: 8 days resp. 691.200 seconds)
+    - Wireless devices at trusted networks / at home: 24 hours .. 1 week resp. 86400 .. 604800 seconds
+    - (Cable connected devices / LAN: 8 days resp. 691200 seconds)
+
+=== "Firewall and forwarding"
+
+    The traffic of hotspot clients is forwarded to all other networks of your device, e.g. Ethernet, a second WiFi interface or a VPN, with network address translation (NAT). The needed `iptables` rules are stored in `/etc/iptables.ipv4.nat` and `/etc/iptables.ipv6.nat`, and applied when the WiFi interface is brought up.
+
+    These files are regenerated whenever hotspot settings are applied via `dietpi-network`, hence manual changes are lost then. Add own firewall rules in a separate place instead.
 
 === "Diagnosis"
 
     The status of the WiFi hotspot can be evaluated with these commands:
 
-    - 
+    ```sh
+    systemctl status hostapd udhcpd
+    ```
 
-        ```sh
-        systemctl status isc-dhcp-server hostapd
-        ```
+    ```sh
+    journalctl -u hostapd -u udhcpd -u ifup@wlan0
+    ```
 
-    - 
-    
-        ```sh
-        journalctl -u isc-dhcp-server
-        ```
+    The DHCP leases, i.e. the connected clients and their IP addresses, can be shown with the commands below. The first one makes `udhcpd` write its current leases to the lease file, which it otherwise does every 2 hours only.
 
-        resp.  
-
-        ```sh
-        journalctl -u isc-dhcp-server -u hostapd -u ifup@wlan0
-        ```
-
-
-    Additionally, DHCP leases can be monitored via the file `/var/lib/dhcp/dhcpd.leases`. 
+    ```sh
+    systemctl kill -s USR1 udhcpd
+    dumpleases -r
+    ```
 
 === "Combine with AdGuard Home resp. Pi-hole"
 
-    The WiFi HotSpot can be combined with AdGuard Home resp. Pi-hole. To do this, the DHCP server needs to know the IP address of the Ad-Blocker system and announces it as the DNS server for the WiFi area.
+    The WiFi HotSpot can be combined with AdGuard Home resp. Pi-hole. To do this, the DHCP server needs to know the IP address of the Ad-Blocker system and announces it as the DNS server for the WiFi clients.
 
-    The corresponding file is `/etc/dhcp/dhcpd.conf`, the entry `option domain-name-servers` has to be set to your Ad-Blocker IP address.  
-    In the following there are three examples given starting from the following base `dhcpd.conf` content:
+    The corresponding file is `/etc/udhcpd.conf`, the entry `opt dns` has to be set to your Ad-Blocker IP address. By default, it contains the Quad9 DNS servers:
 
     ```
-    authoritative;
-    #default-lease-time 43200;
-    #max-lease-time 86400;
-
-    subnet 192.168.42.0 netmask 255.255.255.0 {
-        range 192.168.42.10 192.168.42.250;
-        option broadcast-address 192.168.42.255;
-        option routers 192.168.42.1;
-        option domain-name "local";
-        option domain-name-servers 9.9.9.9, 149.112.112.112;
-    }
+    opt dns 9.9.9.9 149.112.112.112
     ```
 
-    1. AdGuard Home runs on the same DietPi system as the WiFi HotSpot runs. Then the "subnet" section contents has to be changed to
+    Examples:
+
+    1. AdGuard Home or Pi-hole runs on the same DietPi system as the WiFi HotSpot. Use the hotspot IP address:
+
         ```
-        subnet 192.168.42.0 netmask 255.255.255.0 {
-            range 192.168.42.10 192.168.42.250;
-            option broadcast-address 192.168.42.255;
-            option routers 192.168.42.1;
-            option domain-name "local";
-            # AdGuard Home runs on the localhost (with IP address 192.168.42.1)
-            option domain-name-servers 192.168.42.1;
-        }
+        opt dns 192.168.42.1
         ```
 
-    1. Pi-hole runs in the subnet the (superimposed) LAN connection belongs to. Depending on the LAN subnet (e.g. 192.168.178.0/24) the "subnet" section contents might be changed to
+    1. Pi-hole runs in the subnet the (superimposed) LAN connection belongs to, e.g. with IP address 192.168.178.2:
+
         ```
-        subnet 192.168.42.0 netmask 255.255.255.0 {
-            range 192.168.42.10 192.168.42.250;
-            option broadcast-address 192.168.42.255;
-            option routers 192.168.42.1;
-            option domain-name "local";
-            # Pi-hole runs on the LAN (with IP address 192.168.178.2)
-            option domain-name-servers 192.168.178.2;
-        }
+        opt dns 192.168.178.2
         ```
 
-    1. Pi-hole runs in the subnet the WiFi connection belongs to. Depending on the WiFi HotSpot subnet (e.g. 192.168.42.0/24) the "subnet" section contents might be changed to
+    1. Pi-hole runs on another device in the subnet of the WiFi hotspot, e.g. with IP address 192.168.42.250. Assure that it always gets this address, via a static lease with its MAC address, e.g. `static_lease 00:11:22:33:44:55 192.168.42.250`:
+
         ```
-        subnet 192.168.42.0 netmask 255.255.255.0 {
-            range 192.168.42.10 192.168.42.250;
-            option broadcast-address 192.168.42.255;
-            option routers 192.168.42.1;
-            # Pi-hole runs on the WiFi subnet (with IP address 192.168.42.250)
-            option domoption domain-name-servers 192.168.42.250;
-        }
+        opt dns 192.168.42.250
         ```
+
+    Restart the DHCP server afterwards via `systemctl restart udhcpd`. Connected clients use the new DNS server once they renewed their DHCP lease, e.g. after reconnecting to the hotspot.
+
+=== "Update from older DietPi versions"
+
+    Before DietPi v10.10, the WiFi HotSpot used the ISC DHCP Server, which has been removed from Debian Forky. Existing hotspots are migrated to `udhcpd` the next time hotspot settings are applied via `dietpi-network`. To do this right away, run:
+
+    ```sh
+    dietpi-network apply wlan0
+    ```
+
+    The previous DHCP server config `/etc/dhcp/dhcpd.conf` is not migrated. If you changed settings there, like the DNS servers or the lease time, apply them to `/etc/udhcpd.conf` afterwards.
 
 ***
 
