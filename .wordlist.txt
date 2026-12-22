@@ -488,6 +488,7 @@ nd
 Netdata
 netmask
 Nextcloud
+NextExplorer
 NFS
 nftables
 Nginx
@@ -653,6 +654,7 @@ resolvconf
 resolver
 resolvers
 Restic
+resumable
 RK
 Rockchip
 Rockchip's
