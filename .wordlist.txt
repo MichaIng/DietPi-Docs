@@ -80,6 +80,7 @@ blocklist
 blocklists
 Bluesky
 Bluetooth
+BlueZ
 Blynk
 Bonjour
 bootable
@@ -134,6 +135,7 @@ Coturn
 CouchPotato
 COVID
 CPUFreq
+cpuinfo
 CRC
 CRDA
 cron
@@ -672,6 +674,7 @@ RK
 Rockchip
 Rockchip's
 ROCKPro
+ROMs
 Roon
 Roon's
 rootfs
@@ -723,7 +726,9 @@ ShareAlike
 Shenzhen
 Shoutcast
 SickRage
+SIGINT
 Signalyst
+SIGTERM
 SlimDevices
 SliMP
 SlimServer
@@ -814,6 +819,7 @@ TLSv
 tmpfs
 Toews
 Tonido
+toolchain
 TPM
 transactional
 transcoding
@@ -834,6 +840,7 @@ Ubooquity
 udev
 UDP
 UEFI
+UHS
 UI
 UID
 ULA
