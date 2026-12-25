@@ -359,7 +359,7 @@ A fast reverse proxy, helping you to expose a local server behind a NAT or firew
     Note: You will need `root` access to edit these files. You can also edit the _client_ configuration file using Admin UI.
 
     The configuration files structure can be read beginning this page: <https://gofrp.org/en/docs/features/common/configure/>  
-    The configuration file can be validated in advance by executing `frpc verify -c ./frpc.toml` or `frps verify -c ./frps.toml`.
+    The configuration file can be validated in advance by executing `frpc verify -c /etc/frp/frpc.toml` or `frps verify -c /etc/frp/frps.toml`.
 
 ***
 
