@@ -7,8 +7,8 @@ description: Description of DietPi software options related to networking
 
 ## Overview
 
-- [**WiFi HotSpot - Turn your device into a wireless hotspot/access point**](#wifi-hotspot)
-- [**Tor HotSpot - Optional: Routes all WiFi HotSpot traffic through the Tor network**](#tor-hotspot)
+- [**WiFi Hotspot - Turn your device into a wireless hotspot/access point**](#wifi-hotspot)
+- [**Tor Hotspot - Optional: Routes all WiFi Hotspot traffic through the Tor network**](#tor-hotspot)
 - [**HAProxy - High performance TCP/HTTP load balancer**](#haproxy)
 - [**Avahi-Daemon - Zero configuration DNS service for the local network**](#avahi-daemon)
 - [**frp - Reverse Proxy**](#frp)
@@ -18,13 +18,13 @@ description: Description of DietPi software options related to networking
 
 [Return to the **Optimised Software list**](../software.md)
 
-## WiFi HotSpot
+## WiFi Hotspot
 
-The WiFi HotSpot package turns your device into a wireless hotspot/access point. This allows other wireless devices to connect and share the Internet connection.
+The WiFi Hotspot package turns your device into a wireless hotspot/access point. This allows other wireless devices to connect and share the Internet connection.
 
 ![DietPi WiFi hotspot WiFi](../assets/images/dietpi-software-advanced-networking-wifihotspot.png){: width="550" height="345" loading="lazy"}
 
-Since DietPi v10.10, the hotspot is set up and managed by [`dietpi-network`](../dietpi_tools/system_configuration.md#dietpi-network). Installing the WiFi HotSpot via `dietpi-software` turns your WiFi interface into a hotspot, with `hostapd` as access point, the lightweight BusyBox `udhcpd` as DHCP server, and firewall rules to forward the traffic of hotspot clients to your other networks.
+Since DietPi v10.10, the hotspot is set up and managed by [`dietpi-network`](../dietpi_tools/system_configuration.md#dietpi-network). Installing the WiFi Hotspot via `dietpi-software` turns your WiFi interface into a hotspot, with `hostapd` as access point, the lightweight BusyBox `udhcpd` as DHCP server, and firewall rules to forward the traffic of hotspot clients to your other networks.
 
 === "Requirements"
 
@@ -49,7 +49,7 @@ Since DietPi v10.10, the hotspot is set up and managed by [`dietpi-network`](../
     - SSID = `DietPi-HotSpot`
     - Access Key = `dietpihotspot`
 
-    When the WiFi HotSpot is installed via `dietpi-software` in an interactive console, you are asked for SSID and key, with the above as defaults. For automated installs, they can be set via `SOFTWARE_WIFI_HOTSPOT_SSID` and `SOFTWARE_WIFI_HOTSPOT_KEY` in `/boot/dietpi.txt`.
+    When the WiFi Hotspot is installed via `dietpi-software` in an interactive console, you are asked for SSID and key, with the above as defaults. For automated installs, they can be set via `SOFTWARE_WIFI_HOTSPOT_SSID` and `SOFTWARE_WIFI_HOTSPOT_KEY` in `/boot/dietpi.txt`.
 
     These settings are used for the initial setup only. Once applied, the key is removed from `/boot/dietpi.txt`, as it is stored in `/etc/hostapd/hostapd.conf`, which is accessible by root only. Use `dietpi-network` to change the settings later.
 
@@ -57,7 +57,7 @@ Since DietPi v10.10, the hotspot is set up and managed by [`dietpi-network`](../
 
     <h3>Change WiFi settings (SSID/Key/Channel)</h3>
 
-    Once installed, you can change the WiFi HotSpot settings at any time:
+    Once installed, you can change the WiFi Hotspot settings at any time:
 
     1. Run `dietpi-network`
     2. Select the WiFi interface of your hotspot, e.g. `wlan0`
@@ -69,7 +69,7 @@ Since DietPi v10.10, the hotspot is set up and managed by [`dietpi-network`](../
     The same can be done on the command line, e.g.:
 
     ```sh
-    dietpi-network apply wlan0 --ssid 'My-HotSpot' --key 'my-secret-key' --channel 6
+    dietpi-network apply wlan0 --ssid 'My-Hotspot' --key 'my-secret-key' --channel 6
     ```
 
     <h3>Change hotspot subnet address</h3>
@@ -92,8 +92,8 @@ Since DietPi v10.10, the hotspot is set up and managed by [`dietpi-network`](../
 
     The DHCP address range, the router address announced to clients, and the firewall rules are adjusted automatically. The DHCP range covers the larger part of the subnet below or above the hotspot IP address, up to 254 addresses.
 
-    !!! warning "Tor HotSpot"
-        If you use the [Tor HotSpot](#tor-hotspot), adjust the IP address `192.168.42.1` in `/etc/tor/torrc` as well, and restart Tor via `systemctl restart tor`.
+    !!! warning "Tor Hotspot"
+        If you use the [Tor Hotspot](#tor-hotspot), adjust the IP address `192.168.42.1` in `/etc/tor/torrc` as well, and restart Tor via `systemctl restart tor`.
 
 === "DHCP server settings"
 
@@ -145,7 +145,7 @@ Since DietPi v10.10, the hotspot is set up and managed by [`dietpi-network`](../
 
 === "Combine with AdGuard Home resp. Pi-hole"
 
-    The WiFi HotSpot can be combined with AdGuard Home resp. Pi-hole. To do this, the DHCP server needs to know the IP address of the Ad-Blocker system and announces it as the DNS server for the WiFi clients.
+    The WiFi Hotspot can be combined with AdGuard Home resp. Pi-hole. To do this, the DHCP server needs to know the IP address of the Ad-Blocker system and announces it as the DNS server for the WiFi clients.
 
     The corresponding file is `/etc/udhcpd.conf`, the entry `opt dns` has to be set to your Ad-Blocker IP address. By default, it contains the Quad9 DNS servers:
 
@@ -155,7 +155,7 @@ Since DietPi v10.10, the hotspot is set up and managed by [`dietpi-network`](../
 
     Examples:
 
-    1. AdGuard Home or Pi-hole runs on the same DietPi system as the WiFi HotSpot. Use the hotspot IP address:
+    1. AdGuard Home or Pi-hole runs on the same DietPi system as the WiFi Hotspot. Use the hotspot IP address:
 
         ```
         opt dns 192.168.42.1
@@ -177,7 +177,7 @@ Since DietPi v10.10, the hotspot is set up and managed by [`dietpi-network`](../
 
 === "Update from older DietPi versions"
 
-    Before DietPi v10.10, the WiFi HotSpot used the ISC DHCP Server, which has been removed from Debian Forky. Existing hotspots are migrated to `udhcpd` the next time hotspot settings are applied via `dietpi-network`. To do this right away, run:
+    Before DietPi v10.10, the WiFi Hotspot used the ISC DHCP Server, which has been removed from Debian Forky. Existing hotspots are migrated to `udhcpd` the next time hotspot settings are applied via `dietpi-network`. To do this right away, run:
 
     ```sh
     dietpi-network apply wlan0
@@ -189,14 +189,14 @@ Since DietPi v10.10, the hotspot is set up and managed by [`dietpi-network`](../
 
 YouTube video tutorial (German language): [Raspberry Hotspot: Internet Sperren umgehen mit eigenen WiFi Hotspot unter DietPi (für alle Geräte)](https://www.youtube.com/watch?v=3ZROq90tM_s){:class="nospellcheck"}
 
-## Tor HotSpot
+## Tor Hotspot
 
-The Tor HotSpot package turns your device into a WiFi HotSpot/Access Point with Tor routing. All WiFi HotSpot traffic for all connected WiFi devices will be routed through the Tor network.  
+The Tor Hotspot package turns your device into a WiFi Hotspot/Access Point with Tor routing. All WiFi Hotspot traffic for all connected WiFi devices will be routed through the Tor network.  
 This is perfect for users requiring anonymity and privacy.
 
 It also Installs:
 
-- [WiFi HotSpot](#wifi-hotspot)
+- [WiFi Hotspot](#wifi-hotspot)
 
 ![DietPi WiFi hotspot tor](../assets/images/dietpi-software-advanced-networking-torhotspot.png){: width="550" height="308" loading="lazy"}
 
@@ -209,7 +209,7 @@ It also Installs:
 
 === "Connection credentials"
 
-    These are identical to the [WiFi HotSpot credentials](#wifi-hotspot).
+    These are identical to the [WiFi Hotspot credentials](#wifi-hotspot).
 
 === "Verification"
 
