@@ -51,9 +51,10 @@ This lets you enable a graphical desktop installation and to select the desktop 
 
 ### SSH server selection
 
-This lets you select your preferred SSH server. Also you can uninstall any SSH server to save memory and to exclude any external ssh based access.
+This lets you select your preferred SSH server. Also you can uninstall any SSH server to save memory and to exclude any external ssh based access.  
+The choice **Dropbear + SFTP** installs Dropbear together with the [OpenSSH SFTP Server](../software/file_servers.md#openssh-sftp-server), to enable SFTP access.
 
-![DietPi-Software SSH Server menu screenshot](../assets/images/dietpi-software-ssh-selection.jpg "DietPi-Software SSH Server menu"){: width="550" height="320" loading="lazy"}
+![DietPi-Software SSH Server menu screenshot](../assets/images/dietpi-software-ssh-selection.png "DietPi-Software SSH Server menu"){: width="990" height="357" loading="lazy"}
 
 ### Log system selection
 
@@ -156,22 +157,23 @@ Beside the interactive software installation via `dietpi-software` with checking
 ```console
 Usage: dietpi-software [<command> [<software_id>...]]
 Available commands:
-    <empty>     Interactive menu
-    install     <software_id>...  Install each software given by space-separated list of IDs
-    reinstall   <software_id>...  Reinstall each software given by space-separated list of IDs
-    uninstall   <software_id>...  Uninstall each software given by space-separated list of IDs
-    list[--machine-readable]      Print a list with IDs and info for all available software titles
-    free                          Print an unused software ID, free for a new software implementation
+  <empty>                     Interactive menu to install or uninstall software
+  install <software_id>...    Install each software given by space-separated list of IDs
+  reinstall <software_id>...  Reinstall each software given by space-separated list of IDs
+  uninstall <software_id>...  Uninstall each software given by space-separated list of IDs
+  list [--machine-readable]   Print a list with IDs and info for all available software titles
+Software IDs are the lower case software names, without any special characters, e.g. "nodered" for Node-RED.
+Names are accepted as well, e.g. "Node-RED". Legacy numeric IDs are still supported.
 ```
 
-The `<software_id>` which has to be given is the one which is present in the software list within the `dietpi-software` dialogues:
+The `<software_id>` is the lower case software name without special characters, as shown in the software list within the `dietpi-software` dialogues and by `dietpi-software list`:
 
-![DietPi-Tools command line installation](../assets/images/dietpi-tools-command-line-installation.png "DietPi software IDs"){: width="454" height="129" loading="lazy"}
+![DietPi-Tools command line installation](../assets/images/dietpi-tools-command-line-installation.png "DietPi software IDs"){: width="650" height="102" loading="lazy"}
 
 E.g. to install Chromium, LXQt and GIMP you have to run next command in the terminal:
 
 ```sh
-dietpi-software install 113 173 174
+dietpi-software install chromium lxqt gimp
 ```
 
 ---

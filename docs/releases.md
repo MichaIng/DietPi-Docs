@@ -5,6 +5,7 @@ description: Overview of DietPi releases with applied new software and features,
 
 # DietPi Releases
 
+- [v10.10 December 2026](releases/v10_10.md)
 - [v10.9 November 2026](releases/v10_9.md)
 - [v10.8 October 2026](releases/v10_8.md)
 - [v10.7 September 2026](releases/v10_7.md)

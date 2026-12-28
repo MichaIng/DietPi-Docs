@@ -42,9 +42,11 @@ ARP
 ASUS
 ATAPI
 Atheros
+ATSC
 audiobook
 audiobooks
 Audiophonics
+Auth
 Autobooting
 autologin
 automount
@@ -69,6 +71,7 @@ bcm
 BeagleBone
 Beelink
 binfmt
+Bing
 BirdNET
 Bitcoin
 Bitwarden
@@ -77,6 +80,7 @@ blocklist
 blocklists
 Bluesky
 Bluetooth
+BlueZ
 Blynk
 Bonjour
 bootable
@@ -90,6 +94,7 @@ Bticino
 Btrfs
 BubbleUPnP
 BugReport
+BusyBox
 CactiChameleon
 CalDAV
 CardDAV
@@ -103,6 +108,7 @@ Certbot
 cgroup
 changelog
 ChatGPT
+chroot
 ClickHouse
 CIDR
 CIFS
@@ -129,6 +135,7 @@ Coturn
 CouchPotato
 COVID
 CPUFreq
+cpuinfo
 CRC
 CRDA
 cron
@@ -140,6 +147,7 @@ customisable
 customizable
 CVE
 CVEs
+Cyberduck
 DAC
 daemonless
 DALL
@@ -185,6 +193,7 @@ dropdown
 DSI
 DSN
 DuckDNS
+DuckDuckGo
 DVB
 DVFS
 DXX
@@ -223,6 +232,7 @@ FHS
 filebrowser
 filesystem
 filesystems
+FileZilla
 FirstBoot
 fka
 FlightAware
@@ -253,6 +263,7 @@ GeoNames
 GiB
 GiBs
 GiBi
+GID
 Gilles
 Gitea
 github
@@ -273,6 +284,7 @@ GPL
 GPLv
 GPT
 Grafana
+Granian
 Griesemer
 GStreamer
 GTK
@@ -311,6 +323,7 @@ htop
 HQPlayer
 HSTS
 HTPC
+HTSP
 HTTPS
 Icecast
 ICMP
@@ -335,9 +348,11 @@ IPP
 IPs
 IPsec
 iptables
+IPTV
 IPv
 IPVanish
 ISA
+ISC
 IWAD
 IWADs
 iZotope
@@ -417,6 +432,7 @@ LXC
 LXDE
 LXQt
 Lyrion
+macFUSE
 macOS
 mangas
 marcobrianza
@@ -427,6 +443,7 @@ MCrcon
 mDNS
 MediaWiki
 Mendis
+metasearch
 Meveric
 MiB
 MiBs
@@ -484,6 +501,7 @@ nd
 Netdata
 netmask
 Nextcloud
+NextExplorer
 NFS
 nftables
 Nginx
@@ -520,6 +538,7 @@ Ollama
 oldoldstable
 OLED
 Oldschool
+onboarding
 ondemand
 Ondrej
 OneLogin
@@ -527,6 +546,8 @@ oneshot
 ONNX
 OOTB
 OPcache
+OpenSearch
+OpenStreetMap
 OrangePi
 OpenBazaar
 OpenGL
@@ -648,10 +669,12 @@ resolvconf
 resolver
 resolvers
 Restic
+resumable
 RK
 Rockchip
 Rockchip's
 ROCKPro
+ROMs
 Roon
 Roon's
 rootfs
@@ -690,6 +713,7 @@ SDN
 SDR
 SDRAM
 SDRs
+SearXNG
 selectable
 Servarr
 serverless
@@ -702,7 +726,9 @@ ShareAlike
 Shenzhen
 Shoutcast
 SickRage
+SIGINT
 Signalyst
+SIGTERM
 SlimDevices
 SliMP
 SlimServer
@@ -793,6 +819,7 @@ TLSv
 tmpfs
 Toews
 Tonido
+toolchain
 TPM
 transactional
 transcoding
@@ -803,6 +830,7 @@ TTS
 TTL
 TTY
 Tumblr
+Tvheadend
 Tyrian
 uae
 UART
@@ -812,7 +840,9 @@ Ubooquity
 udev
 UDP
 UEFI
+UHS
 UI
+UID
 ULA
 umask
 unauthorise
@@ -865,6 +895,7 @@ virtualiser
 virtualisers
 VisionFive
 VLAN
+VLC
 VM
 VMDK
 VMs
@@ -900,6 +931,7 @@ WH
 WhoDB
 WHOIS
 Widevine
+Wikidata
 wikimedia
 Winamp
 WinBtrfs
@@ -938,6 +970,7 @@ Zeroconf
 ZeroPi
 ZeroTier
 ZFS
+Zigbee
 zlib
 ZMusic
 zr

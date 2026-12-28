@@ -136,7 +136,7 @@ DietPi-Dashboard is a very lightweight and standalone web interface for monitori
     You can easily update DietPi-Dashboard by reinstalling it and restarting the services for the change to take effect:
 
     ```sh
-    dietpi-software reinstall 200
+    dietpi-software reinstall dietpidashboard
     systemctl restart dietpi-dashboard-frontend
     systemctl restart dietpi-dashboard-backend
     ```
@@ -332,6 +332,10 @@ Official website: <https://github.com/XavierBerger/RPi-Monitor>.
 ## Netdata
 
 Netdata is a slick and feature-rich system stats monitor, with web interface.
+
+!!! info "Available on Debian Bookworm only"
+
+    Netdata can be installed on Debian Bookworm systems only, since the Debian `netdata` package is not available for Debian Trixie and newer: <https://bugs.debian.org/1107082>
 
 ![Netdata web interface screenshot](../assets/images/dietpi-software-systemstat-netdata.png "Netdata web interface dialog"){: width="500" height="260" loading="lazy"}
 
@@ -568,7 +572,7 @@ Portainer simplifies your Docker container management via Portainer web interfac
     To update Portainer, simply reinstall it:
 
     ```sh
-    dietpi-software reinstall 185
+    dietpi-software reinstall portainer
     ```
 
 ***
@@ -883,7 +887,7 @@ On Raspberry Pi SBCs, this software will include the [Raspberry Pi Exporter](htt
     Prometheus Node Exporter can be updated by simply reinstalling it:
 
     ```sh
-    dietpi-software reinstall 99
+    dietpi-software reinstall prometheusexporter
     ```
 
 ***
@@ -967,7 +971,7 @@ Prometheus is an open-source monitoring system and time series database. It scra
     Prometheus can be updated by simply reinstalling it:
 
     ```sh
-    dietpi-software reinstall 218
+    dietpi-software reinstall prometheus
     ```
 
 ***
@@ -1037,7 +1041,7 @@ Homer is a modern and lightweight dashboard & homepage for your services
     To update Homer simply re-run the installer by executing
 
     ```sh
-    dietpi-software reinstall 205
+    dietpi-software reinstall homer
     ```
 
     Remark: The `dietpi-software` script update procedure preserves the file `config.yml` automatically, there is no necessity for the user to do a restore manually.
@@ -1251,7 +1255,7 @@ Uptime Kuma is a fancy self-hosted monitoring tool.
     To update Uptime Kuma simply re-run the installer by executing
 
     ```sh
-    dietpi-software reinstall 176
+    dietpi-software reinstall uptimekuma
     ```
 
 ***
@@ -1274,9 +1278,19 @@ SolidPing is a self-hosted uptime monitoring tool. It runs HTTP, TCP, DNS, ICMP,
 
     - URL: `http://<your.IP>:4002`
     - Username: `admin@solidping.io`
-    - Password: `solidpass`
+    - Password: `<your global software password>`
 
-    You are asked to set a new password at the first login.
+    You are asked to set a new password at the first login. The initial password is set via `SP_ADMIN_PASSWORD` in the environment file `/mnt/dietpi_userdata/solidping/solidping.env`. After the password change, this line is not used anymore and can be removed. More details can be found in the [SolidPing documentation](https://docs.solidping.io/docs/configuration/authentication#password-of-the-first-admin).
+
+    ??? info "Installed with DietPi v10.9?"
+
+        With DietPi v10.9, the initial password is generated randomly by SolidPing v0.53.0 and newer, and shown only once, in the log of the first service start. Older SolidPing versions used the password `solidpass` instead. You can find the generated password with this command:
+
+        ```sh
+        journalctl -u solidping | grep 'password='
+        ```
+
+        The password is the value after `password=` in that line. The log line can be gone, e.g. after a reboot, since DietPi keeps logs in RAM by default. As long as the initial password has not been changed yet, you can replace it: add the line `SP_ADMIN_PASSWORD="<your_password>"` to the environment file and restart the service with `systemctl restart solidping`. Then log in with this password. You will still be asked to set a new one.
 
     [//]: # (Include Avahi Daemon <hostname>.local access textblock)
     --8<---------- "snippet-includes/AvahiDaemon-WebInterface-access_infoblock.md"
@@ -1318,8 +1332,8 @@ SolidPing is a self-hosted uptime monitoring tool. It runs HTTP, TCP, DNS, ICMP,
 Official website: <https://www.solidping.io/>  
 Official documentation: <https://docs.solidping.io/>  
 Official demo: <https://solidping.io/d/login?demo=true>  
-Source code: <https://github.com/fclairamb/solidping>  
-License: [AGPLv3](https://github.com/fclairamb/solidping/blob/main/LICENSE)
+Source code: <https://github.com/solidping/solidping>  
+License: [AGPLv3](https://github.com/solidping/solidping/blob/main/LICENSE)
 
 [Return to the **Optimised Software list**](../software.md)
 

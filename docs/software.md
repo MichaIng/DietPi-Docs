@@ -21,8 +21,8 @@ description: Overview of ready-to-run DietPi-Software options, cloud & backup se
 
 ## [Advanced Networking](software/advanced_networking.md)
 
-- [**WiFi HotSpot - Turn your device into a wireless hotspot/access point**](software/advanced_networking.md#wifi-hotspot)
-- [**Tor HotSpot - Optional: Routes all WiFi hotspot traffic through the Tor network**](software/advanced_networking.md#tor-hotspot)
+- [**WiFi Hotspot - Turn your device into a wireless hotspot/access point**](software/advanced_networking.md#wifi-hotspot)
+- [**Tor Hotspot - Optional: Routes all WiFi hotspot traffic through the Tor network**](software/advanced_networking.md#tor-hotspot)
 - [**HAProxy - High performance TCP/HTTP load balancer**](software/advanced_networking.md#haproxy)
 - [**Avahi-Daemon - Zero configuration DNS service for the local network**](software/advanced_networking.md#avahi-daemon)
 - [**frp - Reverse Proxy**](software/advanced_networking.md#frp)
@@ -67,9 +67,11 @@ description: Overview of ready-to-run DietPi-Software options, cloud & backup se
 - [**vaultwarden - Unofficial Bitwarden password manager server written in Rust**](software/cloud.md#vaultwarden)
 - [**FuguHub - Your Own Personal Cloud Server**](software/cloud.md#fuguhub)
 - [**File Browser - Light web based file manager with sharing features**](software/cloud.md#file-browser)
+- [**NextExplorer - Modern, self-hosted web file explorer with sharing, previews and access rules**](software/cloud.md#nextexplorer)
 - [**Rclone - Utility to sync your files to cloud storages**](software/cloud.md#rclone)
 - [**Restic - Fast, efficient and secure command-line backup program**](software/cloud.md#restic)
 - [**Immich - Self-hosted photo and video management solution**](software/cloud.md#immich)
+- [**Immich Machine Learning - Machine learning server for Immich facial recognition and smart search**](software/cloud.md#immich-machine-learning)
 - [**HomeBox - Self-hosted home inventory and organisation system**](software/cloud.md#homebox)
 - [**Yuvomi - Self-hosted family planner with calendar, tasks, meals, shopping and budget**](software/cloud.md#yuvomi)
 - [**Paperless-ngx - Document management system with OCR and full-text search**](software/cloud.md#paperless-ngx)
@@ -130,6 +132,7 @@ description: Overview of ready-to-run DietPi-Software options, cloud & backup se
 - [**Samba - Feature rich file server**](software/file_servers.md#samba)
 - [**vsftpd - Feature rich FTP file server**](software/file_servers.md#vsftpd)
 - [**NFS - Network file system server**](software/file_servers.md#nfs)
+- [**OpenSSH SFTP Server - SFTP file access for Dropbear**](software/file_servers.md#openssh-sftp-server)
 
 ## [Gaming & Emulation](software/gaming.md)
 
@@ -138,6 +141,7 @@ description: Overview of ready-to-run DietPi-Software options, cloud & backup se
 - [**MineOS - Multiple Minecraft servers with web interface**](software/gaming.md#mineos)
 - [**Nukkit - Server for Minecraft Pocket Edition**](software/gaming.md#nukkit)
 - [**Amiberry - Optimised Amiga emulator for ARM-based SoCs**](software/gaming.md#amiberry)
+- [**Amiberry-Lite - Optimised Amiga emulator for low-end hardware**](software/gaming.md#amiberry-lite)
 - [**DXX-Rebirth - Descent 1 and 2 OpenGL port**](software/gaming.md#dxx-rebirth)
 - [**Steam - Steam client**](software/gaming.md#steam)
 - [**PaperMC - Fast and optimized Minecraft server**](software/gaming.md#papermc)
@@ -167,6 +171,7 @@ description: Overview of ready-to-run DietPi-Software options, cloud & backup se
 - [**openHAB - Open Home Automation Bus, an open source home automation platform**](software/home_automation.md#openhab)
 - [**Homebridge - Bringing HomeKit support where there is none**](software/home_automation.md#homebridge)
 - [**Scrypted - High performance video integration and automation platform**](software/home_automation.md#scrypted)
+- [**Zigbee2MQTT - Zigbee to MQTT bridge, get rid of your proprietary Zigbee bridges**](software/home_automation.md#zigbee2mqtt)
 
 ## [Logging Systems](software/log_system.md)
 
@@ -207,6 +212,7 @@ description: Overview of ready-to-run DietPi-Software options, cloud & backup se
 - [**Snapcast Server - Multi room audio server**](software/media.md#snapcast-server)
 - [**Snapcast Client - Multi room audio client**](software/media.md#snapcast-client)
 - [**Navidrome - Web interface media streaming server**](software/media.md#navidrome)
+- [**Tvheadend - TV streaming server and video recorder**](software/media.md#tvheadend)
 - [**Kavita - Your digital library in one place (manga, comics, and books)**](software/media.md#kavita)
 
 ## [Printing Server](software/printing.md)
@@ -241,6 +247,7 @@ description: Overview of ready-to-run DietPi-Software options, cloud & backup se
 - [**microblog.pub - A self-hosted, single-user, ActivityPub powered microblog**](software/social.md#microblogpub)
 - [**MediaWiki - A collaboration and documentation platform**](software/social.md#mediawiki)
 - [**soju - A user-friendly IRC bouncer**](software/social.md#soju)
+- [**SearXNG - Privacy-respecting metasearch engine**](software/social.md#searxng)
 
 ## [SSH Server](software/ssh.md)
 

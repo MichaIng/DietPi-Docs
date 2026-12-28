@@ -12,6 +12,7 @@ description: Description of DietPi software options related to games and userspa
 - [**MineOS - Multiple Minecraft servers with web interface**](#mineos)
 - [**Nukkit - Server for Minecraft Pocket Edition**](#nukkit)
 - [**Amiberry - Amiga emulation system**](#amiberry)
+- [**Amiberry-Lite - Amiga emulator optimised for low-end hardware**](#amiberry-lite)
 - [**DXX-Rebirth - Descent 1 and 2 OpenGL port**](#dxx-rebirth)
 - [**Steam - Steam client**](#steam)
 - [**PaperMC - Fast and optimised Minecraft server**](#papermc)
@@ -70,19 +71,19 @@ Cuberite allows you to create a single, blazingly fast Minecraft server, which u
     - General server settings:
 
         ```
-        /mnt/dietpi_userdata/cubrite/settings.ini
+        /mnt/dietpi_userdata/cuberite/settings.ini
         ```
 
     - Settings for the web administration:
 
         ```
-        /mnt/dietpi_userdata/cubrite/webadmin.ini
+        /mnt/dietpi_userdata/cuberite/webadmin.ini
         ```
 
     - Settings for the world:
 
         ```
-        /mnt/dietpi_userdata/cubrite/world/world.ini
+        /mnt/dietpi_userdata/cuberite/world/world.ini
         ```
 
 === "Restart service"
@@ -95,7 +96,7 @@ Cuberite allows you to create a single, blazingly fast Minecraft server, which u
 
 === "View logs"
 
-    - Log files: `/mnt/dietpi_userdata/cubrite/logs/`
+    - Log files: `/mnt/dietpi_userdata/cuberite/logs/`
     - Service logs: `journalctl -u cuberite`
 
 === "Update"
@@ -103,7 +104,7 @@ Cuberite allows you to create a single, blazingly fast Minecraft server, which u
     Cuberite can be updated to the latest version by reinstalling it via
 
     ```sh
-    dietpi-software reinstall 52
+    dietpi-software reinstall cuberite
     ```
 
 ## MineOS
@@ -198,16 +199,17 @@ This installation is possible due to a collaboration with Dimitris Panokostas (A
       Amiga Kickstart ROM images are required to run the system(s) you want to emulate. These can not be bundled due to copyright restrictions.  
       If you own the Amiga Forever product, you can legally download and use Kickstarts you are eligible for, from: <https://www.amigaroms.com/>  
       **Remark:** *Kickstart 1.3 (A500-A2500-A3000-CDTV) is highly recommended to work with most games.*  
-      Kickstarts can be placed in `/mnt/dietpi_userdata/amiberry/kickstarts`.
+      Kickstarts can be placed in `/mnt/dietpi_userdata/amiberry/ROMs` (on ARMv6 systems: `/mnt/dietpi_userdata/amiberry/kickstarts`). This directory is writable for the `dietpi` group, so that you can upload Kickstarts via [file servers](file_servers.md).
     - **Floppy disks (Amiga `.adf` images)**  
       Amiga's floppy disk images have a `.adf` file extension.  
       You will need obtain at least one ADF image to start your Amiga experience.  
-      Load your ADF from or place them where every you want it, e.g. create and use:  
-      `/mnt/dietpi_userdata/amiberry/floppy_images`  
-      To allow uploads via file servers, remember to grant required permissions, e.g.:
+      The default directory of Amiberry for them is `/mnt/dietpi_userdata/amiberry/Floppies`.  
+      To allow uploads via file servers, create it with write access for the `dietpi` group, e.g.:
 
         ```sh
-        chown dietpi:dietpi /mnt/dietpi_userdata/amiberry/floppy_images
+        mkdir -p /mnt/dietpi_userdata/amiberry/Floppies
+        chown amiberry:dietpi /mnt/dietpi_userdata/amiberry/Floppies
+        chmod 0775 /mnt/dietpi_userdata/amiberry/Floppies
         ```
 
 === "Starting"
@@ -237,14 +239,14 @@ This installation is possible due to a collaboration with Dimitris Panokostas (A
         - On the left hand side, select **ROM**.
         - Under **Main ROM File:**, select the browse button (3 dots) ...
         - Navigate to your Kickstarts directory:  
-          `/mnt/dietpi_userdata/amiberry/kickstarts`\*
+          `/mnt/dietpi_userdata/amiberry/ROMs`\*
         - Select the Kickstart (1.3 is recommended) you wish to use.
 
     - Select a Floppy disk image (ADF):
         - On the left hand side, select **Floppy drives**.
         - Under `DF0:`, select the browse button (3 dots) ...
         - Navigate to your floppy image directory:  
-          `/mnt/dietpi_userdata/amiberry/floppy_images`\*
+          `/mnt/dietpi_userdata/amiberry/Floppies`\*
         - Select the ROM you wish to use.
 
     \* Remark: Amiberry does not currently support symbolic links. If you moved DietPi userdata to an external drive, run the following command to derive it's actual path:  
@@ -276,12 +278,24 @@ This installation is possible due to a collaboration with Dimitris Panokostas (A
     - On the left hand side, select **Configurations**.
     - Enter the name, e.g. "autostart", then click **Save**.
 
+=== "Permissions"
+
+    Since DietPi v10.10, Amiberry runs as dedicated `amiberry` user, which is member of the `audio`, `input`, `render`, `tty` and `video` groups, to access graphics, audio and input devices. Its config and data remain in `/mnt/dietpi_userdata/amiberry`, which is owned by this user.
+
+    Files you add to the data directory need to be readable by the `amiberry` user. Directories in which Amiberry needs to write, e.g. to save the game state to a floppy image, need to be writable by it as well. If in doubt, apply the `amiberry` user as owner:
+
+    ```sh
+    chown -R amiberry /mnt/dietpi_userdata/amiberry
+    ```
+
+    On ARMv6 systems, the executable and libraries of Amiberry are located in `/opt/amiberry`.
+
 === "Update"
 
     To update Amiberry to the latest version, simply reinstall it:
 
     ```sh
-    dietpi-software reinstall 108
+    dietpi-software reinstall amiberry
     ```
 
 === "FAQ"
@@ -290,8 +304,8 @@ This installation is possible due to a collaboration with Dimitris Panokostas (A
 
     Make sure you have one of DietPi's File Servers installed.
 
-    - Floppy Disk Image (`.adf`) directory as chosen before, e.g. `/amiberry/floppy_images`
-    - Kickstarts (`.rom`) directory = `/amiberry/kickstarts`
+    - Floppy Disk Image (`.adf`) directory = `/amiberry/Floppies`
+    - Kickstarts (`.rom`) directory = `/amiberry/ROMs` (on ARMv6 systems: `/amiberry/kickstarts`)
 
     <h4>How can I open the configuration window once the emulator has started?</h4>
 
@@ -349,6 +363,47 @@ When ready, select **Start** to launch the emulator. Have fun!
 
 YouTube video tutorial #1: [Amiga on the Raspberry Pi with DietPi and Amiberry: I got the Pi 400 to work!](https://www.youtube.com/watch?v=osBU7iVSQ78)  
 YouTube video tutorial #2: [Amiga on the Raspberry Pi with DietPi and Amiberry: Workbench and Autobooting](https://www.youtube.com/watch?v=LU-G0PRNffQ)
+
+## Amiberry-Lite
+
+Amiberry-Lite is the lite version of [Amiberry](#amiberry): It has less features and less emulation accuracy, but is better suited for Raspberry Pi 3 level devices and other less powerful SBCs.
+
+!!! info "Not available on ARMv6"
+
+    Amiberry-Lite cannot be installed on ARMv6 systems (Raspberry Pi 1 and Zero 1). On these systems, use [Amiberry](#amiberry) instead.
+
+=== "First run setup"
+
+    Amiberry-Lite is set up the same way as Amiberry, see the [Amiberry](#amiberry) section, with its own directories:
+
+    - Data directory: `/mnt/dietpi_userdata/amiberry-lite`
+    - Kickstarts (Amiga ROM images): `/mnt/dietpi_userdata/amiberry-lite/roms`
+    - Service user: `amiberry-lite`, see the [permissions of Amiberry](#amiberry), which apply accordingly
+    - Configuration directory: `/mnt/dietpi_userdata/amiberry-lite/conf`
+
+=== "Starting"
+
+    - Amiberry-Lite can be started by running:
+
+        ```sh
+        systemctl start amiberry-lite
+        ```
+
+    - Optionally, you can enable Amiberry-Lite autostart to boot straight into the Amiga environment.  
+      Run `dietpi-autostart 3` from console or `dietpi-autostart` and select **Amiberry-Lite** from the menu, then reboot your system.
+
+=== "Update"
+
+    Amiberry-Lite is installed as APT package `amiberry-lite` from the DietPi APT repository, hence it is updated along with all other APT packages:
+
+    ```sh
+    apt update
+    apt upgrade
+    ```
+
+***
+
+Source code: <https://github.com/BlitterStudio/amiberry-lite>
 
 ## DXX-Rebirth
 
@@ -484,7 +539,7 @@ PaperMC by default runs a single server, available on LAN, but can be port forwa
 === "Update"
 
     ```sh
-    dietpi-software reinstall 181
+    dietpi-software reinstall papermc
     ```
 
 === "FAQ"

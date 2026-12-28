@@ -185,7 +185,7 @@ The same menu is opened by **Network Options: Adapters** in [DietPi-Config](#die
 
     The WiFi monitor sends a ping to the gateway. If there is no reply, it keeps sending a ping every second for up to 10 seconds. The adapter is only restarted if there is still no reply, or an error reply. This is helpful for mobile devices, which move between several WiFi networks. If your signal is only a bit weak, the connection usually recovers by itself. A restart of the adapter then causes an outage of a few seconds which is not needed.
 
-    If you have installed the [WiFi HotSpot](../software/advanced_networking.md#wifi-hotspot) software, the WiFi adapter of the hotspot shows the hotspot settings instead: **SSID** (name), **Key** (password, at least 8 characters), **Frequency** (2.4 or 5 GHz), **Channel** and the WiFi standards **802.11n/ac/ax** (WiFi 4/5/6). With **State**, you can turn the hotspot on or off.
+    If you have installed the [WiFi Hotspot](../software/advanced_networking.md#wifi-hotspot) software, the WiFi adapter of the hotspot shows the hotspot settings instead: **SSID** (name), **Key** (password, at least 8 characters), **Frequency** (2.4 or 5 GHz), **Channel** and the WiFi standards **802.11n/ac/ax** (WiFi 4/5/6). With **State**, you can turn the hotspot on or off.
 
 === "Several adapters"
 
@@ -195,7 +195,7 @@ The same menu is opened by **Network Options: Adapters** in [DietPi-Config](#die
     - **Further adapters**: Usually, they get a static address and **no gateway**. Your device can then reach another local network with a different address range, e.g. a NAS or development board which is connected directly to your device. Or other devices from that network can reach your DietPi. Each adapter needs its own address range, e.g. `192.168.0.x` and `192.168.1.x`. DietPi-Network warns you, if two adapters would use the same range or if there would be two gateways.
 
     !!! info "What DietPi-Network does not do"
-        DietPi-Network only sets up the adapters of your device itself. It does not forward traffic from one adapter to another, so it cannot be used for bridges or routers, and it does not provide a fallback Internet connection if one adapter fails. It also does not set up a hotspot from LAN to LAN, WiFi to LAN or WiFi to WiFi. Use the [WiFi HotSpot](../software/advanced_networking.md#wifi-hotspot) software for a hotspot with Internet access from your Ethernet connection.
+        DietPi-Network only sets up the adapters of your device itself. It does not forward traffic from one adapter to another, so it cannot be used for bridges or routers, and it does not provide a fallback Internet connection if one adapter fails. It also does not set up a hotspot from LAN to LAN, WiFi to LAN or WiFi to WiFi. Use the [WiFi Hotspot](../software/advanced_networking.md#wifi-hotspot) software for a hotspot with Internet access from your Ethernet connection.
 
 === "Proxy"
 

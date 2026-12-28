@@ -200,15 +200,39 @@ For further options regarding the file `/boot/dietpi.txt` refer to the usage hin
 Beside the interactive backup/restore via `dietpi-backup`, there is the option of the shell command line:
 
 ```console
-Usage: dietpi-backup [<command> [<path>]]
+Usage: dietpi-backup [<command> [<options>]]
 Available commands:
-    <empty>     Interactive menu to handle backup and restore tasks
-    1           Execute backup procedure noninteractively
-    -1          Execute restore procedure noninteractively
-
-Optional path:
-    <path/to/target>    Sets the path to the backup/restore files directory
+  <empty>                     Interactive menu to handle backup and restore tasks
+  backup [<dir>]              Execute backup procedure, without the menu
+  restore [<dir>] [<number>]  Execute restore procedure, without the menu
+  list [<dir>|--search]       List backups at the backup location, or search all filesystems for backups
+Options, in any order:
+  <dir>                       Backup location to use instead of the configured one
+  <number>                    Backup number from the archive to restore, see "dietpi-backup list"
+  --search                    Search all mounted filesystems for backups, instead of only the backup location
+The legacy commands "1" (backup) and "-1" (restore) are still supported.
 ```
+
+`dietpi-backup list` shows the backups at the backup location with their dates. The number in front of each backup is the one to use with `restore`. It can be run as non-root user as well:
+
+```console
+$ dietpi-backup list
+/mnt/dietpi-backup
+ - Last: 2026-11-23_11:53:12  Backup completed
+   1: 2026-11-23 11:53:12
+   2: 2026-11-23 11:53:11
+   3: 2026-11-23 11:53:07
+```
+
+E.g. to restore backup number 2 from the archive at the configured backup location, run:
+
+```sh
+dietpi-backup restore 2
+```
+
+`dietpi-backup list --search` searches all mounted filesystems, which can take a while on large drives or network mounts.
+
+Commands, backup locations and backup numbers can be completed with the ++tab++ key in interactive bash shells, e.g. `dietpi-backup restore <tab>` offers the configured backup location and its available backup numbers.
 
 **Remark:** Generally, the automated restore procedure is not recommended to avoid accidentally system overwrites. But to skip navigating through the menu, it can be done like described above
 

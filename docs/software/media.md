@@ -40,6 +40,7 @@ description: Description of DietPi software options related to media systems lik
 - [**Snapcast Server - Multi room audio server**](#snapcast-server)
 - [**Snapcast Client - Multi room audio client**](#snapcast-client)
 - [**Navidrome - Web interface media streaming server**](#navidrome)
+- [**Tvheadend - TV streaming server and video recorder**](#tvheadend)
 - [**Kavita - Your digital library in one place (manga, comics, and books)**](#kavita)
 
 [//]: # (Include software expandable infoblock)
@@ -456,7 +457,7 @@ Feature rich media streaming server with a web interface, coded in Java.
     Airsonic-Advanced can be updated by simply reinstalling it:
 
     ```sh
-    dietpi-software reinstall 33
+    dietpi-software reinstall airsonic
     ```
 
 ***
@@ -506,7 +507,7 @@ Remark: If you do not own a hardware player, you can turn your DietPi system int
     Lyrion Music Server can be updated to the current version with the following command:
 
     ```sh
-    dietpi-software reinstall 35
+    dietpi-software reinstall lms
     ```
 
 ***
@@ -535,7 +536,7 @@ Squeezelite is a software audio player/client for the [Lyrion Music Server](#lyr
         - Assure Squeezelite has been updated to latest version:
 
         ```sh
-        dietpi-software reinstall 36
+        dietpi-software reinstall squeezelite
         ```
 
         - Migrate options from `/etc/systemd/system/squeezelite.service.d/dietpi-services_edit.conf` to `/etc/default/squeezelite`.
@@ -778,33 +779,19 @@ Also installs:
 
 === "Configuration"
 
-    Since Debian Bullseye (Ampache v6), the main configuration file is located at:
+    The main configuration file is located at:
 
     ```
     /mnt/dietpi_userdata/ampache/config/ampache.cfg.php
-    ```
-
-    Until Debian Buster (Ampache v4), the main configuration file is located at:
-
-    ```
-    /var/www/ampache/config/ampache.cfg.php
     ```
 
 === "Enable additional file formats via transcoding"
 
     E.g. to allow .m4a playback:
 
-    - Since Debian Bullseye (Ampache v6):
-
-        ```sh
-        G_CONFIG_INJECT 'transcode_m4a[[:blank:]]' 'transcode_m4a = allowed' /mnt/dietpi_userdata/ampache/config/ampache.cfg.php
-        ```
-
-    - Until Debian Buster (Ampache v4):
-
-        ```sh
-        G_CONFIG_INJECT 'transcode_m4a[[:blank:]]' 'transcode_m4a = allowed' /var/www/ampache/config/ampache.cfg.php
-        ```
+    ```sh
+    G_CONFIG_INJECT 'transcode_m4a[[:blank:]]' 'transcode_m4a = allowed' /mnt/dietpi_userdata/ampache/config/ampache.cfg.php
+    ```
 
     More info: <https://github.com/ampache/ampache/wiki/Transcoding>
 
@@ -813,7 +800,7 @@ Also installs:
     To update Ampache to the current version, execute
 
     ```sh
-    dietpi-software reinstall 40
+    dietpi-software reinstall ampache
     ```
 
 ***
@@ -879,7 +866,7 @@ A web interface media streaming server. Think Kodi, but using any device with a 
     To update the Emby Server version simply reinstall Emby Server to update it to newest version. It will preserve any existing data and settings:
 
     ```sh
-    dietpi-software reinstall 41
+    dietpi-software reinstall emby
     ```
 
 ***
@@ -993,9 +980,9 @@ Turn your device into a lightweight Mumble VoIP server.
 
     The server is accessible via port **64738**:
 
-    - URL: `http://<your.IP>:64738`
+    - Server address: `<your.IP>`, port `64738`
     - Password: No password required
-    - Superuser Password: `dietpi`
+    - Superuser Password: `<your global software password>` (default: `dietpi`)
 
     [//]: # (Include Avahi Daemon <hostname>.local access textblock)
     --8<---------- "snippet-includes/AvahiDaemon-WebInterface-access_infoblock.md"
@@ -1082,7 +1069,7 @@ Turns your SBC into a Roon capable audio player. By using the main Roon applicat
     The Roon Bridge can be updated by reinstalling it, which preserves your data and configs:
 
     ```sh
-    dietpi-software reinstall 121
+    dietpi-software reinstall roonbridge
     ```
 
 ***
@@ -1129,7 +1116,7 @@ Turns your device into a Roon capable audio player and core server.
 
     ```sh
     AUTO_SETUP_AUTOMATED=1
-    AUTO_SETUP_INSTALL_SOFTWARE_ID=154
+    AUTO_SETUP_INSTALL_SOFTWARE_ID=roonserver
     SOFTWARE_ROONSERVER_EARLYACCESS=1
     ```
 
@@ -1180,7 +1167,7 @@ Turns your device into a Roon capable audio player and core server.
     The Roon Server comes with an internal updater which should be used. If the installation is broken in a way, you can repair it with a reinstall:
 
     ```sh
-    dietpi-software reinstall 154
+    dietpi-software reinstall roonserver
     ```
 
 ***
@@ -1264,7 +1251,7 @@ Also works with Roon.
 === "Update"
 
     ```sh
-    dietpi-software reinstall 124
+    dietpi-software reinstall naadaemon
     ```
 
 ***
@@ -1403,7 +1390,7 @@ Web interface music streamer.
     To update Koel to the recent version, simply reinstall it:
 
     ```sh
-    dietpi-software reinstall 143
+    dietpi-software reinstall koel
     ```
 
 ***
@@ -1435,7 +1422,7 @@ A DLNA audio render/endpoint. Allows you to stream and play music, from another 
         - Assure GMediaRender has been updated to latest version:
 
         ```sh
-        dietpi-software reinstall 163
+        dietpi-software reinstall gmediarender
         ```
 
         - Migrate options from `/etc/systemd/system/gmediarender.service.d/dietpi-services_edit.conf` to `/etc/default/gmediarender`.
@@ -1494,7 +1481,7 @@ Ubooquity is a free home server for your comics and ebooks library, with remote 
 === "Update"
 
     ```sh
-    dietpi-software reinstall 80
+    dietpi-software reinstall ubooquity
     ```
 
 ***
@@ -1569,7 +1556,7 @@ Free and open source comics/mangas media server with web UI.
     To update Komga to the latest version, simply reinstall it via DietPi-Software:
 
     ```sh
-    dietpi-software reinstall 179
+    dietpi-software reinstall komga
     ```
 
 ***
@@ -1851,7 +1838,7 @@ The Snapcast server needs to have its audio sources manually configured after in
     First install [Shairport Sync](#shairport-sync):
 
     ```sh
-    dietpi-software install 37
+    dietpi-software install shairportsync
     ```
 
     Then add the following config to `/etc/snapserver.conf` under `[stream]`. The `name` is the name as it will appear to Snapcast clients here I have called it `myAirport`. The `devicename` is the name that will be shown when searching for Airport devices. Check the Snapcast server docs for additional parameters you can pass in: <https://github.com/badaix/snapcast/blob/master/doc/configuration.md#airplay>
@@ -1968,7 +1955,7 @@ It is compatible with the [Subsonic media player](https://www.subsonic.org/pages
     Navidrome can be updated by simply reinstalling it:
 
     ```sh
-    dietpi-software reinstall 204
+    dietpi-software reinstall navidrome
     ```
 
 ***
@@ -1976,6 +1963,97 @@ It is compatible with the [Subsonic media player](https://www.subsonic.org/pages
 Website: <https://www.navidrome.org/>  
 Source code: <https://github.com/navidrome/navidrome>  
 License: [GPLv3](https://github.com/navidrome/navidrome/blob/master/LICENSE)
+
+## Tvheadend
+
+Tvheadend is a TV streaming server and digital video recorder for Linux, which supports ATSC, DVB-C/C2, DVB-S/S2, DVB-T/T2, IPTV, SAT>IP and Unix pipe input sources.
+
+!!! info "Not available on ARMv6 and RISC-V"
+
+    Tvheadend cannot be installed on ARMv6 systems (Raspberry Pi 1 and Zero 1) and RISC-V systems, since no packages are provided for these architectures.
+
+![Tvheadend web interface screenshot](../assets/images/dietpi-software-media-tvheadend.webp "Tvheadend web interface UI"){: width="956" height="538" loading="lazy"}
+
+=== "Web interface"
+
+    The web interface uses port **9981**:
+
+    - URL: `http://<your.IP>:9981`
+    - Username: `dietpi`
+    - Password: `<your global software password>` (default: `dietpi`)
+
+    [//]: # (Include Avahi Daemon <hostname>.local access textblock)
+    --8<---------- "snippet-includes/AvahiDaemon-WebInterface-access_infoblock.md"
+
+    On first login, a setup wizard guides you through the initial configuration, like TV tuners and the channel scan.
+
+    The HTSP streaming protocol, used by downstream clients like Kodi, uses port **9982**.
+
+=== "Setup details"
+
+    The config and data directory is located at:
+
+    ```
+    /mnt/dietpi_userdata/tvheadend
+    ```
+
+    It is linked to `/var/lib/tvheadend`, the home directory of the `hts` user, which Tvheadend runs as, with the `video` group to access TV tuners.
+
+    The default recordings directory is located at:
+
+    ```
+    /mnt/dietpi_userdata/tvheadend/recordings
+    ```
+
+=== "Clients/Players"
+
+    Tvheadend provides a backend for streaming and recording, which can be used by front-end media players, e.g. VLC via M3U playlists, or Kodi via a dedicated add-on:
+
+    - <https://www.videolan.org/vlc/>
+    - <https://kodi.wiki/view/Add-on:Tvheadend_HTSP_Client>
+
+=== "Service control"
+
+    Since Tvheadend runs as systemd service, it can be controlled with the following commands:
+
+    ```sh
+    systemctl status tvheadend
+    ```
+
+    ```sh
+    systemctl start tvheadend
+    ```
+
+    ```sh
+    systemctl stop tvheadend
+    ```
+
+    ```sh
+    systemctl restart tvheadend
+    ```
+
+=== "View logs"
+
+    Since Tvheadend runs as systemd service, its logs can be viewed via:
+
+    ```sh
+    journalctl -u tvheadend
+    ```
+
+=== "Update"
+
+    Tvheadend is installed via APT from its official package repository, hence it is updated along with all other APT packages:
+
+    ```sh
+    apt update
+    apt upgrade
+    ```
+
+***
+
+Website: <https://tvheadend.org/>  
+Source code: <https://github.com/tvheadend/tvheadend>  
+License: [GPLv3](https://github.com/tvheadend/tvheadend/blob/master/LICENSE.md)
 
 ## Kavita
 
@@ -2052,7 +2130,7 @@ A highlight of some of its key features:
     Kavita can be updated by simply reinstalling it:
 
     ```sh
-    dietpi-software reinstall 212
+    dietpi-software reinstall kavita
     ```
 
 ***

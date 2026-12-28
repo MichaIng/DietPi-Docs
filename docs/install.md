@@ -1126,20 +1126,20 @@ A login prompt will appear. Use the initial credentials:
     ssh root@dietpi
     ```
 
-DietPi will then immediately begin to search for and install updated software packages, which will take some time to complete.
-
-Once the packages have been updated, DietPi will ask you to confirm whether you would like to enable user analytics.
-
-!!! info "DietPi Survey"
-    DietPi Survey is **optional, and not enabled by default**. It is anonymous, secured and requires a minimal data transfer. ALL the shared details are published on the [dietpi.com/survey](https://dietpi.com/survey/){: class="nospellcheck"} page. Checkout and see how DietPi is used!
-
-![dietpi-data](assets/images/dietpi-data-policy.jpg "DietPi-Survey Opt IN / Opt OUT dialog"){: width="642" height="385" loading="lazy"}
+DietPi will then immediately begin to search for and install updated software packages, which will take some time to complete. If a kernel upgrade was installed, the system reboots automatically, and the first run setup continues after you log in again.
 
 The default DietPi password is public, so you’ll be asked to change this at the next stage for both the `root` and `dietpi` user accounts. Select OK and hit ++enter++, then provide your password (twice) to confirm.
 
 You can change the password again later by typing `passwd` at the terminal or also via the command line script `dietpi-config` (within the "Security options").
 
 ![dietpi-password](assets/images/dietpi-password-01.jpg "Change default password dialog"){: width="643" height="386" loading="lazy"}
+
+During the first run setup, DietPi will also ask you to confirm whether you would like to enable user analytics.
+
+!!! info "DietPi Survey"
+    DietPi Survey is **optional, and not enabled by default**. It is anonymous, secured and requires a minimal data transfer. ALL the shared details are published on the [dietpi.com/survey](https://dietpi.com/survey/){: class="nospellcheck"} page. Checkout and see how DietPi is used!
+
+![dietpi-data](assets/images/dietpi-data-policy.jpg "DietPi-Survey Opt IN / Opt OUT dialog"){: width="642" height="385" loading="lazy"}
 
 ## 5. Further steps
 

@@ -234,8 +234,8 @@ qBittorrent is a lightweight BitTorrent server with a slick web interface. As it
 
     - URL: `http://<your.IP>:1340`
     - Username: `qbittorrent`
-    - Password: `<your global password>` (default: `dietpi`)  
-        NB: Since qBittorrent v4.2.0 (Debian Bullseye), a new safer hash algorithm is used, which we are currently not able to replicate dynamically for the global software password with common shell tools. Until then, for your first login the password is `dietpi`. Please change it directly after first login: <https://github.com/MichaIng/DietPi/issues/5078>
+    - Password: `dietpi`  
+        NB: The global software password is not applied to qBittorrent. qBittorrent uses a `PBKDF2` password hash, which we are currently not able to replicate dynamically with common shell tools. Hence for your first login, the password is always `dietpi`. Please change it directly after first login: <https://github.com/MichaIng/DietPi/issues/5078>
 
     [//]: # (Include Avahi Daemon <hostname>.local access textblock)
     --8<---------- "snippet-includes/AvahiDaemon-WebInterface-access_infoblock.md"
@@ -323,17 +323,10 @@ Also installs:
     [//]: # (Include Avahi Daemon <hostname>.local access textblock)
     --8<---------- "snippet-includes/AvahiDaemon-WebInterface-access_infoblock.md"
 
-    The login credentials can be changed, depending on the webserver choice, with the following commands:
+    The login credentials are stored in `/etc/rutorrent/htpasswd`, with the password as yescrypt hash. They can be changed with the following command, replacing `username` with the desired login name, which prompts for the new password:
 
     ```sh
-    # With Lighttpd (default):
-    echo "username:rtorrent:$(echo -n 'username:rtorrent:password' | md5sum | mawk '{print $1}')" > /etc/.rutorrent-htaccess
-
-    # With Apache:
-    htpasswd -c /etc/.rutorrent-htaccess
-
-    # With Nginx:
-    echo "username:$(openssl passwd -apr1 'password')" > /etc/.rutorrent-htaccess
+    read -rsp 'Password: ' pw; echo "username:$(G_YESCRYPT <<< "$pw")" > /etc/rutorrent/htpasswd; unset -v pw
     ```
 
 === "Configuration"
@@ -368,7 +361,9 @@ Also installs:
 
 === "Access rTorrent RPC"
 
-    rTorrent by default listens on the UNIX domain socket at `/mnt/dietpi_userdata/downloads/.session/rpc.socket`. The webserver is configured to proxy `http://<your.IP>/RPC2` calls to the UNIX socket, but HTTP authentication is enforced for that URL.
+    rTorrent by default listens on the UNIX domain socket at `/run/rtorrent/rpc.socket`. Only members of the `rtorrent` group have access to it, which includes the webserver user `www-data`. The webserver is configured to proxy `http://<your.IP>/RPC2` calls to the UNIX socket, with HTTP authentication enforced for that URL, using the same login credentials as the web interface.
+
+    To connect e.g. Sonarr or Radarr, add rTorrent as download client with host `<your.IP>`, port `80`, URL path `RPC2`, and the web interface login credentials.
 
 === "Service control"
 
@@ -426,7 +421,7 @@ Also installs:
     If the ruTorrent web interface shall be updated as well, easiest is a reinstall:
 
     ```sh
-    dietpi-software reinstall 107
+    dietpi-software reinstall rtorrent
     ```
 
 [//]: # (Include software expandable infoblock)
@@ -640,7 +635,7 @@ NZB download manager with web interface.
 === "Update
 
     ```sh
-    dietpi-software reinstall 139
+    dietpi-software reinstall sabnzbd
     ```
 
 [//]: # (Include software expandable infoblock)
@@ -740,8 +735,14 @@ Searches both Bit Torrent and Usenet, has a feature to automatically download an
 
 === "Update"
 
+    **Medusa is updated with its built-in updater from the web interface.**
+
+    A reinstall via `dietpi-software` does not update Medusa: If the install directory `/mnt/dietpi_userdata/medusa` exists, download and install steps are skipped.  
+    If Medusa needs to be reinstalled or repaired (e.g. broken instance), back up your config files and data, remove the install directory and reinstall it:
+
     ```sh
-    dietpi-software reinstall 139
+    rm -R /mnt/dietpi_userdata/medusa
+    dietpi-software reinstall medusa
     ```
 
 [//]: # (Include software expandable infoblock)
@@ -1411,7 +1412,7 @@ Extremely efficient and fast NZB download manager with web interface. Coded in C
 === "Update"
 
     ```sh
-    dietpi-software reinstall 149
+    dietpi-software reinstall nzbget
     ```
 
 [//]: # (Include software expandable infoblock)
@@ -1469,7 +1470,7 @@ Do all your HTPC tasks without using 5 different interfaces!
 === "Update"
 
     ```sh
-    dietpi-software reinstall 155
+    dietpi-software reinstall htpcmanager
     ```
 
 ***
@@ -1582,7 +1583,7 @@ LazyLibrarian is a program to follow authors and grab metadata for all your digi
     To update LazyLibrarian, simply reinstall it:
 
     ```sh
-    dietpi-software reinstall 169
+    dietpi-software reinstall lazylibrarian
     ```
 
 [//]: # (Include software expandable infoblock)
