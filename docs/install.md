@@ -606,7 +606,7 @@ Select the following tabs for the installation description of your target.
             - editing the container resources (within the Proxmox UI) adding a mount point there
             - editing the container configuration file. Therefore open a Proxmox console session and find the container configuration file (`/etc/pve/lxc/<container_id>.conf`, e.g. `101.conf`). Add a line with the mount point like e.g.  
             `mp0: /mnt/pve/proxmox-dir/,mp=/mnt/nfs-mount`
-        - The container needs to be privileged. Otherwise an NFS mount is not possible and leads to an error message (e.g. "mount.nfs: mount(2): Operation not permitted").  
+        - The container needs to be privileged. Otherwise an NFS mount is not possible and leads to an error message (e.g. `mount.nfs: mount(2): Operation not permitted`).  
           Hint: Switching an unprivileged container to a privileged one can be achieved by backing up the unprivileged container and then restore it. In the restore dialog the privilege level can be set to privileged.
 
         The above example `mp0: /mnt/pve/proxmox-dir/,mp=/mnt/nfs-mount` mounts a directory <proxmox-dir> (which also might be an NFS mount) available within the LXC container at location `/mnt/nfs-mount`.
