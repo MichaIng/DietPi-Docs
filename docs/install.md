@@ -599,6 +599,29 @@ Select the following tabs for the installation description of your target.
         - A root password given in the advanced settings becomes the DietPi global password, hence the password of the users `root` and `dietpi`. Without it, both users get the default password `dietpi`, which the login prompt of the container console shows until the first run setup has finished.
         - The container is unprivileged with nesting enabled, the defaults of the helper scripts.
 
+    ??? info "Mounting NFS shares within the container (privileged necessary)"
+        In the case that an NFS mount shall be available within an LXC container, these actions are needed:
+
+        - The NFS mount cannot be done via `dietpi-drive_manager`. The mount can be achieved by 
+            - editing the container resources (within the Proxmox UI) adding a mount point there
+            - editing the container configuration file. Therefore open a Proxmox console session and find the container configuration file (`/etc/pve/lxc/<container_id>.conf`, e.g. `101.conf`). Add a line with the mount point like e.g.  
+            `mp0: /mnt/pve/proxmox-dir/,mp=/mnt/nfs-mount`
+        - The container needs to be privileged. Otherwise an NFS mount is not possible and leads to an error message (e.g. `mount.nfs: mount(2): Operation not permitted`).  
+          Hint: Switching an unprivileged container to a privileged one can be achieved by backing up the unprivileged container and then restore it. In the restore dialog the privilege level can be set to privileged.
+
+        The above example `mp0: /mnt/pve/proxmox-dir/,mp=/mnt/nfs-mount` mounts a directory <proxmox-dir> (which also might be an NFS mount) available within the LXC container at location `/mnt/nfs-mount`.
+
+
+    ??? info "Examining LXC container boot problems"
+        In some cases the LXC container boots up a long time (or services within the container take a long tome to startup). If this occurs, this can be investigated via 
+        
+        ```sh
+        systemd-analyze blame
+        ```
+        
+        This lists systemd services with their startup duration. There were cases where e.g. networking services took longer than 2 minutes to startup (-> timeout problem).  
+        It might help if these problematic services are disabled via `systemctl disable <service_name>` to prevent these services to be started. 
+
     <h2>2. Go through the first run setup</h2>
 
     When the script has finished, the container has already been restarted. Select it in the left side navigation of the Proxmox web interface and click the **Console** button and log in as `root` with the password `dietpi` or the one chosen in the advanced settings. The DietPi first run setup then starts, as described in the [First logon](#4-first-logon-on-dietpi) section below.  
